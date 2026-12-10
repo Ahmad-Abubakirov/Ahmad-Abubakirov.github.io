@@ -265,6 +265,14 @@
   outline: none;
 }
 
+.identity-panel:focus,
+.level-complete:focus,
+.line-complete:focus,
+.physics-complete:focus {
+  outline: 1px solid var(--terminal-cyan);
+  outline-offset: 3px;
+}
+
 .identity-panel h2 {
   margin: 0 0 0.5rem;
   color: var(--terminal-bright);
@@ -624,6 +632,86 @@
 
 .level-three-panel[hidden],
 .line-complete[hidden] {
+  display: none;
+}
+
+.level-four-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.level-four-panel h2 {
+  margin: 0;
+  color: var(--terminal-bright);
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.physics-question {
+  margin: 0.75rem 0 1rem;
+  color: var(--terminal-dim);
+}
+
+.answer-choices {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.answer-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--terminal-line);
+  background: rgba(2, 8, 18, 0.55);
+  color: var(--terminal-bright);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.answer-choice:hover:not(:disabled) {
+  border-color: var(--terminal-cyan);
+  background: rgba(77, 220, 245, 0.16);
+}
+
+.answer-choice:disabled {
+  color: var(--terminal-dim);
+  cursor: default;
+}
+
+.answer-letter {
+  color: var(--terminal-cyan);
+  font-weight: 700;
+}
+
+.physics-feedback {
+  min-height: 1.5rem;
+  margin: 0.75rem 0 0;
+  color: var(--terminal-cyan);
+}
+
+.physics-complete {
+  margin-top: 0.75rem;
+  padding: 1rem;
+}
+
+.physics-complete h3 {
+  margin: 0 0 0.5rem;
+  color: var(--terminal-cyan);
+  font-size: 1rem;
+}
+
+.physics-complete p {
+  margin: 0;
+  color: var(--terminal-bright);
+}
+
+.level-four-panel[hidden],
+.physics-complete[hidden] {
   display: none;
 }
 

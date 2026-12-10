@@ -28,11 +28,16 @@ const lineStartButton = document.getElementById("line-start-button");
 const lineComplete = document.getElementById("line-complete");
 const steerLeftButton = document.getElementById("steer-left");
 const steerRightButton = document.getElementById("steer-right");
+const levelFour = document.getElementById("level-four");
+const physicsFeedback = document.getElementById("physics-feedback");
+const physicsComplete = document.getElementById("physics-complete");
+const answerButtons = document.querySelectorAll(".answer-choice");
 
 let progressValue = 0;
 let inputA = false;
 let inputB = false;
 let puzzleComplete = false;
+let physicsCompleteState = false;
 let lineGameActive = false;
 let lineElapsed = 0;
 let lastLineFrame = 0;
@@ -42,6 +47,7 @@ const activeSteering = new Set();
 const lineDuration = 18;
 const steeringSpeed = 70;
 const lineTolerance = 52;
+const correctPhysicsAnswer = "A";
 
 function updateLevelProgress(completed) {
   levelsCompleted.textContent = `${completed} of 4 done`;
@@ -116,6 +122,7 @@ function completeLineLevel() {
   lineStartButton.textContent = "Complete";
   lineStartButton.disabled = true;
   lineComplete.hidden = false;
+  levelFour.hidden = false;
   lineComplete.focus();
 }
 
@@ -218,6 +225,29 @@ window.addEventListener("blur", () => {
 });
 
 lineStartButton.addEventListener("click", startLineLevel);
+
+answerButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (physicsCompleteState) {
+      return;
+    }
+
+    if (button.dataset.answer !== correctPhysicsAnswer) {
+      physicsFeedback.textContent = "Try again";
+      return;
+    }
+
+    physicsCompleteState = true;
+    answerButtons.forEach((answerButton) => {
+      answerButton.disabled = true;
+    });
+    updateLevelProgress(4);
+    physicsFeedback.textContent = "Level 4 complete";
+    terminalStatus.textContent = "Level 4 complete.";
+    physicsComplete.hidden = false;
+    physicsComplete.focus();
+  });
+});
 
 startButton.addEventListener("click", () => {
   startButton.disabled = true;
