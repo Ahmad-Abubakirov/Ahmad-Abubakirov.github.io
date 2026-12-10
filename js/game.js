@@ -4,8 +4,220 @@ const progressFill = document.getElementById("progress-fill");
 const progressText = document.getElementById("progress-text");
 const terminalStatus = document.getElementById("terminal-status");
 const identityPanel = document.getElementById("identity-panel");
+const levelProgress = document.getElementById("levels-progress");
+const levelsCompleted = document.getElementById("levels-completed");
+const levelSegments = document.querySelectorAll(".level-segment");
+const levelTwo = document.getElementById("level-two");
+const inputAButton = document.getElementById("input-a");
+const inputBButton = document.getElementById("input-b");
+const inputAValue = document.getElementById("input-a-value");
+const inputBValue = document.getElementById("input-b-value");
+const outputLight = document.getElementById("output-light");
+const outputValue = document.getElementById("output-value");
+const truthOutput = document.getElementById("truth-output");
+const xorGate = document.getElementById("xor-gate");
+const levelTwoComplete = document.getElementById("level-two-complete");
+const levelThree = document.getElementById("level-three");
+const trackPath = document.getElementById("track-path");
+const lineRobot = document.getElementById("line-robot");
+const lineStatus = document.getElementById("line-status");
+const lineProgress = document.getElementById("line-progress");
+const lineProgressFill = document.getElementById("line-progress-fill");
+const lineProgressText = document.getElementById("line-progress-text");
+const lineStartButton = document.getElementById("line-start-button");
+const lineComplete = document.getElementById("line-complete");
+const steerLeftButton = document.getElementById("steer-left");
+const steerRightButton = document.getElementById("steer-right");
 
 let progressValue = 0;
+let inputA = false;
+let inputB = false;
+let puzzleComplete = false;
+let lineGameActive = false;
+let lineElapsed = 0;
+let lastLineFrame = 0;
+let robotX = 180;
+let lineFrameRequest = 0;
+const activeSteering = new Set();
+const lineDuration = 18;
+const steeringSpeed = 70;
+const lineTolerance = 52;
+
+function updateLevelProgress(completed) {
+  levelsCompleted.textContent = `${completed} of 4 done`;
+  levelProgress.setAttribute("aria-valuenow", String(completed));
+  levelProgress.setAttribute("aria-valuetext", `${completed} of 4 done`);
+  levelSegments.forEach((segment, index) => {
+    segment.classList.toggle("is-done", index < completed);
+  });
+}
+
+function updatePuzzle() {
+  const output = Number(inputA !== inputB);
+  const valueA = Number(inputA);
+  const valueB = Number(inputB);
+
+  inputAButton.setAttribute("aria-checked", String(inputA));
+  inputBButton.setAttribute("aria-checked", String(inputB));
+  inputAValue.textContent = String(valueA);
+  inputBValue.textContent = String(valueB);
+  outputValue.textContent = String(output);
+  outputLight.classList.toggle("is-on", output === 1);
+  xorGate.classList.toggle("is-on", output === 1);
+  truthOutput.textContent = `A = ${valueA}, B = ${valueB}, A XOR B = ${output}`;
+
+  if (output === 1 && !puzzleComplete) {
+    puzzleComplete = true;
+    updateLevelProgress(2);
+    terminalStatus.textContent = "Level 2 complete.";
+    levelTwoComplete.hidden = false;
+    levelThree.hidden = false;
+    levelTwoComplete.focus();
+  }
+}
+
+inputAButton.addEventListener("click", () => {
+  inputA = !inputA;
+  updatePuzzle();
+});
+
+inputBButton.addEventListener("click", () => {
+  inputB = !inputB;
+  updatePuzzle();
+});
+
+function updateLineProgress(progressValue) {
+  const percent = Math.round(progressValue * 100);
+  lineProgress.setAttribute("aria-valuenow", String(percent));
+  lineProgressFill.style.width = `${percent}%`;
+  lineProgressText.textContent = `${percent}%`;
+}
+
+function renderLineRobot(point, nextPoint) {
+  const angle = Math.atan2(nextPoint.y - point.y, nextPoint.x - point.x) * (180 / Math.PI) + 90;
+  lineRobot.setAttribute("transform", `translate(${robotX} ${point.y}) rotate(${angle})`);
+}
+
+function setLineStatusLost() {
+  lineGameActive = false;
+  activeSteering.clear();
+  lineStatus.textContent = "Signal lost";
+  lineStartButton.disabled = false;
+  lineStartButton.textContent = "Restart";
+}
+
+function completeLineLevel() {
+  lineGameActive = false;
+  activeSteering.clear();
+  updateLineProgress(1);
+  updateLevelProgress(3);
+  lineStatus.textContent = "Level 3 complete";
+  terminalStatus.textContent = "Level 3 complete.";
+  lineStartButton.textContent = "Complete";
+  lineStartButton.disabled = true;
+  lineComplete.hidden = false;
+  lineComplete.focus();
+}
+
+function runLineFrame(timestamp) {
+  if (!lineGameActive) {
+    return;
+  }
+
+  const delta = lastLineFrame ? Math.min((timestamp - lastLineFrame) / 1000, 0.05) : 0;
+  lastLineFrame = timestamp;
+  lineElapsed += delta;
+
+  const progress = Math.min(lineElapsed / lineDuration, 1);
+  const distance = trackPath.getTotalLength() * progress;
+  const point = trackPath.getPointAtLength(distance);
+  const nextPoint = trackPath.getPointAtLength(Math.min(distance + 1, trackPath.getTotalLength()));
+  const steerRight = activeSteering.has("key-right") || activeSteering.has("touch-right");
+  const steerLeft = activeSteering.has("key-left") || activeSteering.has("touch-left");
+  const direction = Number(steerRight) - Number(steerLeft);
+
+  robotX += direction * steeringSpeed * delta;
+  renderLineRobot(point, nextPoint);
+  updateLineProgress(progress);
+
+  if (Math.abs(robotX - point.x) > lineTolerance || robotX < 28 || robotX > 332) {
+    setLineStatusLost();
+    return;
+  }
+
+  if (progress === 1) {
+    completeLineLevel();
+    return;
+  }
+
+  lineFrameRequest = window.requestAnimationFrame(runLineFrame);
+}
+
+function startLineLevel() {
+  window.cancelAnimationFrame(lineFrameRequest);
+  lineElapsed = 0;
+  lastLineFrame = 0;
+  activeSteering.clear();
+  lineComplete.hidden = true;
+  updateLineProgress(0);
+
+  const startPoint = trackPath.getPointAtLength(0);
+  const nextPoint = trackPath.getPointAtLength(1);
+  robotX = startPoint.x;
+  renderLineRobot(startPoint, nextPoint);
+  lineStatus.textContent = "Follow the glowing line.";
+  lineStartButton.disabled = true;
+  lineStartButton.textContent = "Following...";
+  lineGameActive = true;
+  lineFrameRequest = window.requestAnimationFrame(runLineFrame);
+}
+
+function bindSteeringButton(button, direction) {
+  const control = `touch-${direction}`;
+
+  button.addEventListener("pointerdown", (event) => {
+    if (!lineGameActive) {
+      return;
+    }
+
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    activeSteering.add(control);
+  });
+
+  const release = () => activeSteering.delete(control);
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("lostpointercapture", release);
+}
+
+bindSteeringButton(steerLeftButton, "left");
+bindSteeringButton(steerRightButton, "right");
+
+window.addEventListener("keydown", (event) => {
+  if (!lineGameActive) {
+    return;
+  }
+
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    activeSteering.add(event.key === "ArrowLeft" ? "key-left" : "key-right");
+  }
+});
+
+window.addEventListener("keyup", (event) => {
+  if (event.key === "ArrowLeft") {
+    activeSteering.delete("key-left");
+  } else if (event.key === "ArrowRight") {
+    activeSteering.delete("key-right");
+  }
+});
+
+window.addEventListener("blur", () => {
+  activeSteering.clear();
+});
+
+lineStartButton.addEventListener("click", startLineLevel);
 
 startButton.addEventListener("click", () => {
   startButton.disabled = true;
@@ -23,6 +235,8 @@ startButton.addEventListener("click", () => {
       startButton.textContent = "System ready";
       terminalStatus.textContent = "Access granted.";
       identityPanel.hidden = false;
+      levelTwo.hidden = false;
+      updateLevelProgress(1);
       identityPanel.focus();
     }
   }, 24);

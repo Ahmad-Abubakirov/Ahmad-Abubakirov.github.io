@@ -21,6 +21,28 @@
           </span>
         </div>
 
+        <div class="levels-progress">
+          <div class="progress-label">
+            <span>LEVEL PROGRESS</span>
+            <span id="levels-completed">0 of 4 done</span>
+          </div>
+          <div
+            class="levels-track"
+            id="levels-progress"
+            role="progressbar"
+            aria-label="Levels completed"
+            aria-valuemin="0"
+            aria-valuemax="4"
+            aria-valuenow="0"
+            aria-valuetext="0 of 4 done"
+          >
+            <span class="level-segment"></span>
+            <span class="level-segment"></span>
+            <span class="level-segment"></span>
+            <span class="level-segment"></span>
+          </div>
+        </div>
+
         <div class="terminal-layout">
           <div class="core-ring" aria-hidden="true"></div>
 
@@ -53,6 +75,110 @@
               <p class="terminal-label">ACCESS GRANTED</p>
               <h2 id="identity-title">Ahmad Abubakirov</h2>
               <p>Undergraduate computer engineering student at ADA University</p>
+            </section>
+
+            <section class="level-two-panel corner-panel" id="level-two" aria-labelledby="logic-puzzle-title" hidden>
+              <p class="terminal-label">LEVEL 02</p>
+              <h2 id="logic-puzzle-title">Logic Gate Puzzle</h2>
+              <p class="puzzle-instruction">Set the switches so the output is 1. XOR gives 1 only when A and B differ.</p>
+
+              <div class="puzzle-layout">
+                <div class="input-controls">
+                  <div class="input-control">
+                    <span class="input-name">Input A</span>
+                    <button class="input-switch" id="input-a" type="button" role="switch" aria-label="Input A" aria-checked="false">
+                      <span class="switch-rail" aria-hidden="true"><span class="switch-knob"></span></span>
+                      <span class="switch-value" id="input-a-value">0</span>
+                    </button>
+                  </div>
+                  <div class="input-control">
+                    <span class="input-name">Input B</span>
+                    <button class="input-switch" id="input-b" type="button" role="switch" aria-label="Input B" aria-checked="false">
+                      <span class="switch-rail" aria-hidden="true"><span class="switch-knob"></span></span>
+                      <span class="switch-value" id="input-b-value">0</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="circuit-display">
+                  <svg class="xor-gate" id="xor-gate" viewBox="0 0 220 150" role="img" aria-labelledby="xor-gate-title">
+                    <title id="xor-gate-title">XOR gate</title>
+                    <path class="gate-wire" d="M4 46H53 M4 104H53 M145 75H216"></path>
+                    <path class="gate-outline" d="M45 25C59 42 64 58 64 75C64 92 59 108 45 125 M58 25C78 41 96 58 116 75C96 92 78 109 58 125C68 108 73 91 73 75C73 59 68 42 58 25Z"></path>
+                  </svg>
+                  <div class="output-readout">
+                    <span class="output-caption">OUTPUT</span>
+                    <span class="output-light" id="output-light" aria-hidden="true"></span>
+                    <strong id="output-value">0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <p class="truth-output" id="truth-output" role="status" aria-live="polite">A = 0, B = 0, A XOR B = 0</p>
+
+              <section class="level-complete corner-panel" id="level-two-complete" aria-labelledby="level-complete-title" tabindex="-1" hidden>
+                <h3 id="level-complete-title">Level 2 complete</h3>
+                <p>I built the XOR gate myself in our Logic Gates project.</p>
+                <a class="plain-link" href="projects.html">View the Logic Gates project</a>
+              </section>
+            </section>
+
+            <section class="level-three-panel corner-panel" id="level-three" aria-labelledby="line-follower-title" hidden>
+              <p class="terminal-label">LEVEL 03</p>
+              <h2 id="line-follower-title">Line Follower</h2>
+              <p class="line-instruction">Hold Left or Right to steer the robot along the glowing line.</p>
+
+              <div class="line-game">
+                <svg class="line-track" viewBox="0 0 360 490" role="img" aria-labelledby="track-title">
+                  <title id="track-title">Robot track with a glowing line</title>
+                  <path class="track-border" d="M180 468C180 430 110 430 110 390C110 350 250 350 250 310C250 270 110 270 110 230C110 190 250 190 250 150C250 110 180 100 180 24"></path>
+                  <path class="track-road" d="M180 468C180 430 110 430 110 390C110 350 250 350 250 310C250 270 110 270 110 230C110 190 250 190 250 150C250 110 180 100 180 24"></path>
+                  <path class="track-line" id="track-path" d="M180 468C180 430 110 430 110 390C110 350 250 350 250 310C250 270 110 270 110 230C110 190 250 190 250 150C250 110 180 100 180 24"></path>
+                  <g class="line-robot" id="line-robot" transform="translate(180 468)">
+                    <rect class="robot-wheel" x="-19" y="-13" width="6" height="12" rx="2"></rect>
+                    <rect class="robot-wheel" x="13" y="-13" width="6" height="12" rx="2"></rect>
+                    <rect class="robot-wheel" x="-19" y="2" width="6" height="12" rx="2"></rect>
+                    <rect class="robot-wheel" x="13" y="2" width="6" height="12" rx="2"></rect>
+                    <rect class="robot-body" x="-13" y="-18" width="26" height="36" rx="5"></rect>
+                    <rect class="robot-sensor" x="-7" y="-12" width="14" height="5" rx="2"></rect>
+                    <circle class="robot-light" cx="0" cy="7" r="3"></circle>
+                  </g>
+                </svg>
+
+                <div class="line-game-controls">
+                  <p class="line-status" id="line-status" role="status" aria-live="polite">Ready. Follow the glowing line.</p>
+
+                  <div class="line-progress-block">
+                    <div class="progress-label">
+                      <span>TRACK PROGRESS</span>
+                      <span id="line-progress-text">0%</span>
+                    </div>
+                    <div
+                      class="progress-track"
+                      id="line-progress"
+                      role="progressbar"
+                      aria-label="Line follower progress"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                    >
+                      <span class="progress-fill" id="line-progress-fill"></span>
+                    </div>
+                  </div>
+
+                  <div class="steer-controls" aria-label="Touch steering controls">
+                    <button class="steer-button" id="steer-left" type="button" aria-label="Hold to steer left">Left</button>
+                    <button class="steer-button" id="steer-right" type="button" aria-label="Hold to steer right">Right</button>
+                  </div>
+                  <button class="start-button line-start-button" id="line-start-button" type="button">Start</button>
+                </div>
+              </div>
+
+              <section class="line-complete corner-panel" id="line-complete" aria-labelledby="line-complete-title" tabindex="-1" hidden>
+                <h3 id="line-complete-title">Level 3 complete</h3>
+                <p>I programmed LEGO EV3 robots to follow lines on two different tracks.</p>
+                <a class="plain-link" href="projects.html">View the Robotics project</a>
+              </section>
             </section>
 
             <a class="plain-link" href="about.html">Skip game and read the plain version</a>
