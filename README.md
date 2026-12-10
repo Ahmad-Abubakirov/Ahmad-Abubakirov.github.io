@@ -1,21 +1,23 @@
 # Ahmad Abubakirov
 
-Personal portfolio website for a university course. The site uses only HTML, CSS, and JavaScript, and it is hosted on GitHub Pages.
-
-I am an undergraduate computer engineering student at ADA University.
+Personal portfolio for a university course. It is built with HTML, CSS, and JavaScript and hosted on GitHub Pages.
 
 ## Pages
 
-- **Home** (`index.html`) — short introduction
-- **About** (`about.html`) — who I am and my qualifications
-- **Projects** (`projects.html`) — Logic Gates, Hour of Code, and Robotics
+- **Home** (`index.html`) — introduction and profile photo.
+- **About** (`about.html`) — background, qualifications, and activities.
+- **Projects** (`projects.html`) — Logic Gates, Hour of Code, and Robotics.
 
-Home is started. About and Projects come in later steps. The navigation bar and footer are shared by every page.
+## Project videos
+
+- [Logic Gates](https://youtu.be/ESB4hRnfdks)
+- [Hour of Code](https://youtu.be/H65T4z4CTLE)
+- [Robotics](https://youtu.be/jecqkfXiu6M)
 
 ## Folder structure
 
-```
-Ahmad-Abubakirov.github.io/
+```text
+.
 ├── README.md
 ├── index.html
 ├── about.html
@@ -34,20 +36,8 @@ Ahmad-Abubakirov.github.io/
     └── robotics-2.jpeg
 ```
 
-- `images/` holds the photos used on the site.
-- `css/style.css` styles the shared navigation bar, footer, and pages.
-- `js/script.js` builds the same navigation bar and footer on every page.
-- The GitHub icon in the bar and the footer links to this repository.
+`js/script.js` adds the shared navigation and footer to each page.
 
-## View the site
+## Live site
 
-After the pages exist, open `index.html` in a browser to see the site on your computer.
-
-After the files are pushed, GitHub Pages will publish the site at:
-
-https://ahmad-abubakirov.github.io/
-
-## Repository
-
-https://github.com/Ahmad-Abubakirov/Ahmad-Abubakirov.github.io
-
+[ahmad-abubakirov.github.io](https://ahmad-abubakirov.github.io/)
