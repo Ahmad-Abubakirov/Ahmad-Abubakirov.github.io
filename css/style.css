@@ -255,7 +255,7 @@ a:focus-visible {
   border-radius: 1.5rem;
 }
 
-.projects-button {
+.link-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -270,7 +270,7 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.projects-button:hover {
+.link-button:hover {
   background: var(--pine-dark);
   border-color: var(--pine-dark);
 }

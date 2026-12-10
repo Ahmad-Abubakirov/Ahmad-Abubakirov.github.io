@@ -49,6 +49,7 @@ const activeSteering = new Set();
 const lineDuration = 18;
 const steeringSpeed = 70;
 const lineTolerance = 52;
+// Answer A is correct for the falling-ball question.
 const correctPhysicsAnswer = "A";
 
 function updateLevelProgress(completed) {
@@ -61,6 +62,7 @@ function updateLevelProgress(completed) {
 }
 
 function updatePuzzle() {
+  // XOR is 1 only when the two input switches are different.
   const output = Number(inputA !== inputB);
   const valueA = Number(inputA);
   const valueB = Number(inputB);
@@ -133,6 +135,7 @@ function runLineFrame(timestamp) {
     return;
   }
 
+  // Move forward along the path and steer left or right across it.
   const delta = lastLineFrame ? Math.min((timestamp - lastLineFrame) / 1000, 0.05) : 0;
   lastLineFrame = timestamp;
   lineElapsed += delta;
@@ -149,6 +152,7 @@ function runLineFrame(timestamp) {
   renderLineRobot(point, nextPoint);
   updateLineProgress(progress);
 
+  // Lose the signal if the robot moves too far from the line or track edges.
   if (Math.abs(robotX - point.x) > lineTolerance || robotX < 28 || robotX > 332) {
     setLineStatusLost();
     return;
@@ -184,6 +188,7 @@ function startLineLevel() {
 function bindSteeringButton(button, direction) {
   const control = `touch-${direction}`;
 
+  // Keep steering while a touch button is held; stop when it is released.
   button.addEventListener("pointerdown", (event) => {
     if (!lineGameActive) {
       return;
@@ -203,6 +208,7 @@ function bindSteeringButton(button, direction) {
 bindSteeringButton(steerLeftButton, "left");
 bindSteeringButton(steerRightButton, "right");
 
+// Arrow keys steer the active level without scrolling the page.
 window.addEventListener("keydown", (event) => {
   if (!lineGameActive) {
     return;
@@ -253,6 +259,7 @@ answerButtons.forEach((button) => {
 });
 
 function resetGame() {
+  // Return every level and control to its starting state.
   window.cancelAnimationFrame(lineFrameRequest);
   lineGameActive = false;
   activeSteering.clear();
@@ -307,6 +314,7 @@ function resetGame() {
 
 playAgainButton.addEventListener("click", resetGame);
 
+// Fill the boot bar before unlocking the first level.
 startButton.addEventListener("click", () => {
   startButton.disabled = true;
   startButton.textContent = "Booting...";
