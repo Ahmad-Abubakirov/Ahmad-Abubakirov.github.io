@@ -10,7 +10,7 @@ I am an undergraduate computer engineering student at ADA University.
 - **About** (`about.html`) — who I am and my qualifications
 - **Projects** (`projects.html`) — Logic Gates, Hour of Code, and Robotics
 
-These pages are added in later steps. This step only sets up the README and the folders.
+Home is started. About and Projects come in later steps. The navigation bar and footer are shared by every page.
 
 ## Folder structure
 
@@ -35,9 +35,9 @@ Ahmad-Abubakirov.github.io/
 ```
 
 - `images/` holds the photos used on the site.
-- `css/` will hold the shared stylesheet.
-- `js/` will hold the shared JavaScript.
-- The same navigation bar and footer will appear on every page.
+- `css/style.css` styles the shared navigation bar, footer, and pages.
+- `js/script.js` builds the same navigation bar and footer on every page.
+- The GitHub icon in the bar and the footer links to this repository.
 
 ## View the site
 
