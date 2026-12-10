@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmad Abubakirov | Interactive</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="terminal-body">
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="terminal-shell" aria-labelledby="terminal-title">
+      <div class="terminal-frame">
+        <div class="terminal-meta">
+          <span>ACCESS TERMINAL</span>
+          <span class="terminal-state">
+            <span class="status-light" aria-hidden="true"></span>
+            <span id="terminal-status" role="status" aria-live="polite">Awaiting start command.</span>
+          </span>
+        </div>
+
+        <div class="terminal-layout">
+          <div class="core-ring" aria-hidden="true"></div>
+
+          <div class="terminal-content">
+            <p class="terminal-label">BOOT SEQUENCE / 01</p>
+            <h1 id="terminal-title">Identity Access</h1>
+            <p class="terminal-instruction">Press Start to begin.</p>
+
+            <button class="start-button" id="start-button" type="button">Start</button>
+
+            <div class="progress-block">
+              <div class="progress-label">
+                <span>BOOT PROGRESS</span>
+                <span id="progress-text">0%</span>
+              </div>
+              <div
+                class="progress-track"
+                id="boot-progress"
+                role="progressbar"
+                aria-label="Boot progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <span class="progress-fill" id="progress-fill"></span>
+              </div>
+            </div>
+
+            <section class="identity-panel corner-panel" id="identity-panel" aria-labelledby="identity-title" tabindex="-1" hidden>
+              <p class="terminal-label">ACCESS GRANTED</p>
+              <h2 id="identity-title">Ahmad Abubakirov</h2>
+              <p>Undergraduate computer engineering student at ADA University</p>
+            </section>
+
+            <a class="plain-link" href="about.html">Skip game and read the plain version</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/script.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

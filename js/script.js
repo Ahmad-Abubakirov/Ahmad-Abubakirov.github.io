@@ -3,7 +3,8 @@ const repoUrl = "https://github.com/Ahmad-Abubakirov/Ahmad-Abubakirov.github.io"
 const pages = [
   { file: "index.html", label: "Home" },
   { file: "about.html", label: "About" },
-  { file: "projects.html", label: "Projects" }
+  { file: "projects.html", label: "Projects" },
+  { file: "interactive.html", label: "Interactive" }
 ];
 
 function currentFile() {
