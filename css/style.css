@@ -140,6 +140,12 @@ a:focus-visible {
   font-size: 1.125rem;
 }
 
+.home-detail {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
 .profile-photo {
   display: block;
   width: 100%;
