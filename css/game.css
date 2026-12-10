@@ -268,7 +268,8 @@
 .identity-panel:focus,
 .level-complete:focus,
 .line-complete:focus,
-.physics-complete:focus {
+.physics-complete:focus,
+.system-online-panel:focus {
   outline: 1px solid var(--terminal-cyan);
   outline-offset: 3px;
 }
@@ -710,8 +711,71 @@
   color: var(--terminal-bright);
 }
 
+.system-online-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.system-online-panel h2 {
+  margin: 0;
+  color: var(--terminal-bright);
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.system-summary {
+  margin: 0.6rem 0 0;
+  color: var(--terminal-dim);
+}
+
+.system-progress {
+  margin-top: 1rem;
+}
+
+.system-progress-fill {
+  width: 100%;
+}
+
+.system-online-panel h3 {
+  margin: 1.25rem 0 0.6rem;
+  color: var(--terminal-cyan);
+  font-size: 0.95rem;
+}
+
+.system-facts {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.system-facts li {
+  padding: 0.6rem 0.75rem;
+  border-left: 2px solid var(--terminal-line);
+  background: rgba(2, 8, 18, 0.45);
+  color: var(--terminal-bright);
+  font-size: 0.85rem;
+}
+
+.system-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.system-links .plain-link {
+  margin-top: 0.75rem;
+}
+
+.play-again-button {
+  margin-top: 1.25rem;
+}
+
 .level-four-panel[hidden],
-.physics-complete[hidden] {
+.physics-complete[hidden],
+.system-online-panel[hidden] {
   display: none;
 }
 

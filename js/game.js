@@ -32,6 +32,8 @@ const levelFour = document.getElementById("level-four");
 const physicsFeedback = document.getElementById("physics-feedback");
 const physicsComplete = document.getElementById("physics-complete");
 const answerButtons = document.querySelectorAll(".answer-choice");
+const systemOnline = document.getElementById("system-online");
+const playAgainButton = document.getElementById("play-again");
 
 let progressValue = 0;
 let inputA = false;
@@ -243,11 +245,67 @@ answerButtons.forEach((button) => {
     });
     updateLevelProgress(4);
     physicsFeedback.textContent = "Level 4 complete";
-    terminalStatus.textContent = "Level 4 complete.";
     physicsComplete.hidden = false;
-    physicsComplete.focus();
+    systemOnline.hidden = false;
+    terminalStatus.textContent = "System online.";
+    systemOnline.focus();
   });
 });
+
+function resetGame() {
+  window.cancelAnimationFrame(lineFrameRequest);
+  lineGameActive = false;
+  activeSteering.clear();
+
+  progressValue = 0;
+  startButton.disabled = false;
+  startButton.textContent = "Start";
+  progress.setAttribute("aria-valuenow", "0");
+  progressFill.style.width = "0%";
+  progressText.textContent = "0%";
+  terminalStatus.textContent = "Awaiting start command.";
+  updateLevelProgress(0);
+
+  identityPanel.hidden = true;
+  levelTwo.hidden = true;
+  levelTwoComplete.hidden = true;
+  levelThree.hidden = true;
+  lineComplete.hidden = true;
+  levelFour.hidden = true;
+  physicsComplete.hidden = true;
+  systemOnline.hidden = true;
+
+  inputA = false;
+  inputB = false;
+  puzzleComplete = false;
+  physicsCompleteState = false;
+  inputAButton.setAttribute("aria-checked", "false");
+  inputBButton.setAttribute("aria-checked", "false");
+  inputAValue.textContent = "0";
+  inputBValue.textContent = "0";
+  outputValue.textContent = "0";
+  outputLight.classList.remove("is-on");
+  xorGate.classList.remove("is-on");
+  truthOutput.textContent = "A = 0, B = 0, A XOR B = 0";
+  physicsFeedback.textContent = "";
+  answerButtons.forEach((button) => {
+    button.disabled = false;
+  });
+
+  lineElapsed = 0;
+  lastLineFrame = 0;
+  lineFrameRequest = 0;
+  robotX = trackPath.getPointAtLength(0).x;
+  renderLineRobot(trackPath.getPointAtLength(0), trackPath.getPointAtLength(1));
+  lineStatus.textContent = "Ready. Follow the glowing line.";
+  lineStartButton.disabled = false;
+  lineStartButton.textContent = "Start";
+  updateLineProgress(0);
+
+  startButton.focus();
+}
+
+playAgainButton.addEventListener("click", resetGame);
 
 startButton.addEventListener("click", () => {
   startButton.disabled = true;
