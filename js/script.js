@@ -4,8 +4,7 @@ const pages = [
   { file: "index.html", label: "Home" },
   { file: "about.html", label: "About" },
   { file: "projects.html", label: "Projects" },
-  { file: "interactive.html", label: "Interactive" },
-  { file: "lab.html", label: "Lab" }
+  { file: "lab.html", label: "Interactive" }
 ];
 
 function currentFile() {
@@ -34,8 +33,9 @@ function githubLink() {
 
 function renderHeader() {
   const current = currentFile();
+  const currentPage = pages.find((page) => page.file === current);
   const links = pages.map((page) => {
-    const currentAttr = page.file === current ? ' aria-current="page"' : "";
+    const currentAttr = page === currentPage ? ' aria-current="page"' : "";
     return `<a href="${page.file}"${currentAttr}>${page.label}</a>`;
   }).join("");
 

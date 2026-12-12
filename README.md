@@ -7,7 +7,7 @@ Personal portfolio for a university course. It is built with HTML, CSS, and Java
 - **Home** (`index.html`) — introduction and profile photo.
 - **About** (`about.html`) — background, qualifications, and activities.
 - **Projects** (`projects.html`) — Logic Gates, Hour of Code, and Robotics.
-- **Interactive** (`interactive.html`) — a terminal game with four levels and a final screen.
+- **Interactive** (`lab.html`) — a command center game with four modules and a final screen.
 
 ## Project videos
 
@@ -23,7 +23,7 @@ Personal portfolio for a university course. It is built with HTML, CSS, and Java
 ├── index.html
 ├── about.html
 ├── projects.html
-├── interactive.html
+├── lab.html
 ├── css/
 │   ├── game.css
 │   └── style.css
