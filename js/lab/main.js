@@ -13,6 +13,8 @@ const modulePanel = document.getElementById("module-panel");
 const moduleNumber = document.getElementById("module-number");
 const moduleTitle = document.getElementById("module-title");
 const closeModuleButton = document.getElementById("module-close");
+const identityCard = document.getElementById("identity-card");
+const modulePlaceholder = document.getElementById("module-message");
 const moduleButtons = Array.from(document.querySelectorAll(".lab-module"));
 
 const moduleList = [
@@ -71,6 +73,7 @@ function openModule(button) {
 
   moduleNumber.textContent = `MODULE ${String(moduleIndex + 1).padStart(2, "0")}`;
   moduleTitle.textContent = module.name;
+  identityCard.hidden = module.id !== "identity";
 
   hubScreen.hidden = true;
   modulePanel.hidden = false;
@@ -85,13 +88,15 @@ function openModule(button) {
   document.dispatchEvent(new CustomEvent("lab:module-opened", {
     detail: { id: module.id, name: module.name }
   }));
+  modulePlaceholder.hidden = true;
 }
 
 function closeModule() {
   modulePanel.hidden = true;
   hubScreen.hidden = false;
+  identityCard.hidden = true;
   document.getElementById("logic-lab").hidden = true;
-  document.getElementById("module-message").hidden = false;
+  modulePlaceholder.hidden = false;
   announcer.textContent = "Command hub ready.";
   document.dispatchEvent(new CustomEvent("lab:module-closed"));
   if (activeModuleButton) {
@@ -108,10 +113,11 @@ function resetHub() {
   modulePanel.hidden = true;
   hubScreen.hidden = false;
   assistantPanel.hidden = false;
+  identityCard.hidden = true;
   document.getElementById("logic-lab").hidden = true;
   document.getElementById("robotics-bay").hidden = true;
   document.getElementById("physics-range").hidden = true;
-  document.getElementById("module-message").hidden = false;
+  modulePlaceholder.hidden = false;
   moduleNumber.textContent = "MODULE 01";
   moduleTitle.textContent = "Identity";
   announcer.textContent = "Command hub ready. Identity is available.";

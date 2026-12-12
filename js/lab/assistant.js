@@ -6,10 +6,10 @@ const assistantInput = document.getElementById("assistant-input");
 const quickCommandButtons = document.querySelectorAll("[data-command]");
 
 const replies = {
-  about: "I am an undergraduate computer engineering student at ADA University, interested in physics, brain-computer interfaces, robotics and AI.",
-  medals: "I won a bronze medal (2024) and a silver medal (2025) in republic subject olympiads in physics.",
-  logic: "I built the XOR gate myself in our Logic Gates project.",
-  robotics: "We programmed LEGO EV3 robots to follow lines on two different tracks.",
+  about: "Ahmad is an undergraduate computer engineering student at ADA University, interested in physics, brain-computer interfaces, robotics and AI.",
+  medals: "Ahmad won a bronze medal (2024) and a silver medal (2025) in Republic Subject Olympiads in physics.",
+  logic: "Together with his teammates, Ahmad built the NOT, AND, OR and XOR gates in the Logic Gates project.",
+  robotics: "Together with his teammates, Ahmad programmed LEGO EV3 robots to follow lines on two different tracks.",
   projects: "Three projects: Logic Gates, Hour of Code and Robotics.",
   help: "Commands: help, about, projects, medals, robotics, logic."
 };
@@ -147,7 +147,7 @@ function greetVisitor() {
   }
 
   greeted = true;
-  queueReply("NOVA online. Select a module or enter a command.");
+  queueReply("NOVA online. This assistant presents Ahmad's portfolio. Select a module or enter a command.");
 }
 
 assistantForm.addEventListener("submit", (event) => {
@@ -178,6 +178,10 @@ document.addEventListener("lab:reset", () => {
 
 document.addEventListener("lab:hub-ready", greetVisitor);
 document.addEventListener("lab:module-opened", (event) => {
+  if (event.detail.id === "identity") {
+    queueReply(replies.about);
+    return;
+  }
   queueReply(`${event.detail.name} module opened.`);
 });
 document.addEventListener("lab:module-closed", () => {
@@ -185,16 +189,16 @@ document.addEventListener("lab:module-closed", () => {
 });
 document.addEventListener("lab:module-completed", (event) => {
   if (event.detail.id === "logic") {
-    queueReply("I built the XOR gate myself in our Logic Gates project.", "projects.html");
+    queueReply(replies.logic, "projects.html");
   } else if (event.detail.id === "robotics") {
-    queueReply("We programmed LEGO EV3 robots to follow lines on two different tracks.", "projects.html");
+    queueReply(replies.robotics, "projects.html");
   } else if (event.detail.id === "physics") {
-    queueReply("I won a bronze medal (2024) and a silver medal (2025) in republic subject olympiads in physics.");
+    queueReply(replies.medals);
   }
 });
 
 document.addEventListener("lab:finale-shown", () => {
-  queueReply("All systems online. Thanks for exploring.");
+  queueReply("All systems online. Ahmad's portfolio has been presented. Thanks for exploring.");
 });
 
 if (!document.getElementById("lab-hub").hidden) {

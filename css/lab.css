@@ -562,6 +562,30 @@
   text-align: center;
 }
 
+.lab-identity-card {
+  display: grid;
+  min-height: clamp(14rem, 34vh, 22rem);
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.lab-identity-card[hidden] {
+  display: none;
+}
+
+.lab-identity-name {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(2rem, 8vw, 4rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 16px rgba(77, 220, 245, 0.6);
+}
+
 .lab-logic {
   margin-top: 1.5rem;
 }
