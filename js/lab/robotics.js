@@ -8,6 +8,7 @@ const ROBOTICS_LINE_WIDTH = 28;
 const roboticsPanel = document.getElementById("robotics-bay");
 const roboticsMessage = document.getElementById("module-message");
 const roboticsTrack = document.getElementById("robotics-track-line");
+const roboticsTrackPanel = roboticsPanel.querySelector(".robotics-track-panel");
 const roboticsRobot = document.getElementById("robotics-robot");
 const sensorIndicator = document.getElementById("robotics-sensor-indicator");
 const sensorReading = document.getElementById("robotics-sensor-reading");
@@ -129,6 +130,7 @@ function stopRun() {
 function loseSignal() {
   stopRun();
   hasLostSignal = true;
+  roboticsPanel.classList.add("is-lost");
   roboticsStatus.textContent = "Signal lost";
   restartButton.hidden = false;
 }
@@ -197,6 +199,7 @@ function startRun() {
 
 function resetRun(startImmediately = true) {
   stopRun();
+  roboticsPanel.classList.remove("is-lost");
   robotX = trackStart.x;
   robotY = trackStart.y;
   heading = 0;
@@ -240,6 +243,16 @@ function bindSteeringButton(button, direction) {
 
 bindSteeringButton(leftButton, "left");
 bindSteeringButton(rightButton, "right");
+
+function preventNativeTrackInteraction(event) {
+  event.preventDefault();
+}
+
+[roboticsTrackPanel, leftButton, rightButton].forEach((element) => {
+  element.addEventListener("contextmenu", preventNativeTrackInteraction);
+  element.addEventListener("dragstart", preventNativeTrackInteraction);
+  element.addEventListener("selectstart", preventNativeTrackInteraction);
+});
 
 window.addEventListener("keydown", (event) => {
   if (!isRunning || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) {

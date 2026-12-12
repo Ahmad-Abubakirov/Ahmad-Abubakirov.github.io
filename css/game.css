@@ -19,7 +19,7 @@
 
 .terminal-body #site-header {
   z-index: 1;
-  background: rgba(5, 11, 24, 0.96);
+  background: var(--terminal-bg);
   border-color: var(--terminal-line);
 }
 
