@@ -24,11 +24,14 @@ This portfolio is built with HTML, CSS and JavaScript and hosted on GitHub Pages
 ├── about.html
 ├── projects.html
 ├── lab.html
+├── interactive.html
 ├── css/
 │   ├── style.css
-│   └── lab.css
+│   ├── lab.css
+│   └── game.css
 ├── js/
 │   ├── script.js
+│   ├── game.js
 │   └── lab/
 │       ├── main.js
 │       ├── assistant.js
@@ -38,6 +41,8 @@ This portfolio is built with HTML, CSS and JavaScript and hosted on GitHub Pages
 │       └── finale.js
 └── images/
 ```
+
+The old game files (`interactive.html`, `css/game.css` and `js/game.js`) are the first version of the game, kept as a backup. The current game is `lab.html`.
 
 ## Live site
 
