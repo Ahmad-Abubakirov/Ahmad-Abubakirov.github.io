@@ -1247,6 +1247,30 @@
   opacity: 0.6;
 }
 
+.lab-mission-button {
+  display: block;
+  width: min(100%, 32rem);
+  min-height: 4rem;
+  margin: 0.25rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--lab-cyan);
+  border-radius: 0;
+  background: rgba(77, 220, 245, 0.18);
+  color: var(--lab-bright);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-mission-button:hover {
+  background: rgba(77, 220, 245, 0.3);
+}
+
+.lab-mission-button[hidden] {
+  display: none;
+}
+
 .physics-readouts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

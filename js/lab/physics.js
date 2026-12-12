@@ -18,6 +18,7 @@ const physicsMaxHeight = document.getElementById("physics-max-height");
 const physicsAttempts = document.getElementById("physics-attempts");
 const physicsStatus = document.getElementById("physics-status");
 const physicsCompleteMessage = document.getElementById("physics-complete");
+const physicsFinishMission = document.getElementById("physics-finish-mission");
 const physicsPreview = document.getElementById("physics-preview");
 const physicsTrail = document.getElementById("physics-trail");
 const physicsProjectile = document.getElementById("physics-projectile");
@@ -208,6 +209,7 @@ function finishShot(flight) {
     physicsComplete = true;
     physicsStatus.textContent = `Target hit. ${landingText}`;
     physicsCompleteMessage.hidden = false;
+    physicsFinishMission.hidden = false;
     physicsPreview.hidden = true;
     physicsLaunchButton.disabled = true;
     physicsAngle.disabled = true;
@@ -293,6 +295,7 @@ function resetPhysics() {
   physicsMaxHeight.textContent = "-- m";
   physicsStatus.textContent = "Adjust the sliders and take a shot.";
   physicsCompleteMessage.hidden = true;
+  physicsFinishMission.hidden = true;
   physicsPreview.hidden = false;
   physicsProjectile.hidden = true;
   physicsTrail.setAttribute("d", "");
