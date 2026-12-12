@@ -1,0 +1,202 @@
+const assistantTranscript = document.getElementById("assistant-transcript");
+const assistantStatus = document.getElementById("assistant-status");
+const assistantSkip = document.getElementById("assistant-skip");
+const assistantForm = document.getElementById("assistant-form");
+const assistantInput = document.getElementById("assistant-input");
+const quickCommandButtons = document.querySelectorAll("[data-command]");
+
+const replies = {
+  about: "I am an undergraduate computer engineering student at ADA University, interested in physics, brain-computer interfaces, robotics and AI.",
+  medals: "I won a bronze medal (2024) and a silver medal (2025) in republic subject olympiads in physics.",
+  logic: "I built the XOR gate myself in our Logic Gates project.",
+  robotics: "We programmed LEGO EV3 robots to follow lines on two different tracks.",
+  projects: "Three projects: Logic Gates, Hour of Code and Robotics.",
+  help: "Commands: help, about, projects, medals, robotics, logic."
+};
+
+const replyQueue = [];
+let currentReply = null;
+let typingTimer = 0;
+let greeted = false;
+
+function scrollTranscriptToBottom() {
+  assistantTranscript.scrollTop = assistantTranscript.scrollHeight;
+}
+
+function addUserCommand(command) {
+  const item = document.createElement("li");
+  item.className = "lab-chat-message lab-chat-user";
+
+  const speaker = document.createElement("span");
+  speaker.className = "lab-chat-speaker";
+  speaker.textContent = "YOU";
+
+  const text = document.createElement("p");
+  text.textContent = command;
+
+  item.append(speaker, text);
+  assistantTranscript.append(item);
+  scrollTranscriptToBottom();
+}
+
+function finishCurrentReply() {
+  if (!currentReply) {
+    return;
+  }
+
+  window.clearTimeout(typingTimer);
+  currentReply.output.textContent = currentReply.text;
+
+  if (currentReply.link) {
+    const link = document.createElement("a");
+    link.href = currentReply.link;
+    link.textContent = currentReply.text;
+    currentReply.output.replaceChildren(link);
+  }
+
+  assistantStatus.textContent = currentReply.text;
+  assistantSkip.hidden = true;
+  currentReply = null;
+  typingTimer = 0;
+  scrollTranscriptToBottom();
+
+  if (replyQueue.length > 0) {
+    window.setTimeout(showNextReply, 100);
+  }
+}
+
+function typeNextCharacter() {
+  if (!currentReply) {
+    return;
+  }
+
+  if (currentReply.index >= currentReply.text.length) {
+    finishCurrentReply();
+    return;
+  }
+
+  currentReply.output.textContent += currentReply.text[currentReply.index];
+  currentReply.index += 1;
+  scrollTranscriptToBottom();
+  typingTimer = window.setTimeout(typeNextCharacter, 22);
+}
+
+function showNextReply() {
+  if (currentReply || replyQueue.length === 0) {
+    return;
+  }
+
+  const reply = replyQueue.shift();
+  const item = document.createElement("li");
+  item.className = "lab-chat-message lab-chat-nova";
+
+  const speaker = document.createElement("span");
+  speaker.className = "lab-chat-speaker";
+  speaker.textContent = "NOVA";
+
+  const text = document.createElement("p");
+  text.className = "lab-chat-text";
+  item.append(speaker, text);
+  assistantTranscript.append(item);
+
+  currentReply = {
+    text: reply.text,
+    link: reply.link,
+    output: text,
+    index: 0
+  };
+  scrollTranscriptToBottom();
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finishCurrentReply();
+    return;
+  }
+
+  assistantSkip.hidden = false;
+  typeNextCharacter();
+}
+
+function queueReply(text, link) {
+  replyQueue.push({ text, link: link || "" });
+  showNextReply();
+}
+
+function skipTyping() {
+  if (currentReply) {
+    finishCurrentReply();
+  }
+}
+
+function handleCommand(rawCommand) {
+  const command = rawCommand.trim().toLowerCase();
+  if (!command) {
+    return;
+  }
+
+  addUserCommand(command);
+  if (Object.prototype.hasOwnProperty.call(replies, command)) {
+    queueReply(replies[command], command === "projects" ? "projects.html" : "");
+  } else {
+    queueReply("Command not recognized, type help");
+  }
+}
+
+function greetVisitor() {
+  if (greeted) {
+    return;
+  }
+
+  greeted = true;
+  queueReply("NOVA online. Select a module or enter a command.");
+}
+
+assistantForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  handleCommand(assistantInput.value);
+  assistantInput.value = "";
+  assistantInput.focus();
+});
+
+quickCommandButtons.forEach((button) => {
+  button.addEventListener("click", () => handleCommand(button.dataset.command));
+});
+
+assistantSkip.addEventListener("click", skipTyping);
+
+document.addEventListener("lab:reset", () => {
+  window.clearTimeout(typingTimer);
+  typingTimer = 0;
+  replyQueue.length = 0;
+  currentReply = null;
+  greeted = false;
+  assistantTranscript.replaceChildren();
+  assistantTranscript.scrollTop = 0;
+  assistantStatus.textContent = "";
+  assistantSkip.hidden = true;
+  assistantInput.value = "";
+});
+
+document.addEventListener("lab:hub-ready", greetVisitor);
+document.addEventListener("lab:module-opened", (event) => {
+  queueReply(`${event.detail.name} module opened.`);
+});
+document.addEventListener("lab:module-closed", () => {
+  queueReply("Back at the command hub.");
+});
+document.addEventListener("lab:module-completed", (event) => {
+  if (event.detail.id === "logic") {
+    queueReply("I built the XOR gate myself in our Logic Gates project.", "projects.html");
+  } else if (event.detail.id === "robotics") {
+    queueReply("We programmed LEGO EV3 robots to follow lines on two different tracks.", "projects.html");
+  } else if (event.detail.id === "physics") {
+    queueReply("I won a bronze medal (2024) and a silver medal (2025) in republic subject olympiads in physics.");
+  }
+});
+
+document.addEventListener("lab:finale-shown", () => {
+  queueReply("All systems online. Thanks for exploring.");
+});
+
+if (!document.getElementById("lab-hub").hidden) {
+  greetVisitor();
+}

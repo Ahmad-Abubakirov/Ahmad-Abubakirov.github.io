@@ -325,6 +325,19 @@ a:focus-visible {
     align-items: flex-start;
   }
 
+  .nav-group {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nav-group nav {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 0.15rem;
+  }
+
   .home-hero {
     grid-template-columns: 1fr;
     gap: 2rem;

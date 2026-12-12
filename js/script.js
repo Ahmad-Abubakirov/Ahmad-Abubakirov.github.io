@@ -4,7 +4,8 @@ const pages = [
   { file: "index.html", label: "Home" },
   { file: "about.html", label: "About" },
   { file: "projects.html", label: "Projects" },
-  { file: "interactive.html", label: "Interactive" }
+  { file: "interactive.html", label: "Interactive" },
+  { file: "lab.html", label: "Lab" }
 ];
 
 function currentFile() {

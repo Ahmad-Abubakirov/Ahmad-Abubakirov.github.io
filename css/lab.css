@@ -1,0 +1,1666 @@
+:root {
+  --lab-bg: #050b18;
+  --lab-surface: rgba(8, 20, 38, 0.9);
+  --lab-cyan: #7ceeff;
+  --lab-bright: #c8fbff;
+  --lab-dim: #8db4c4;
+  --lab-line: rgba(87, 206, 232, 0.35);
+}
+
+.lab-body {
+  color: var(--lab-bright);
+  background-color: var(--lab-bg);
+  background-image:
+    linear-gradient(rgba(67, 151, 185, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 151, 185, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.lab-body #site-header {
+  z-index: 1;
+  background: rgba(5, 11, 24, 0.96);
+  border-color: var(--lab-line);
+}
+
+.lab-body .brand,
+.lab-body nav a,
+.lab-body .github-link {
+  color: var(--lab-bright);
+}
+
+.lab-body nav a:hover,
+.lab-body nav a[aria-current="page"] {
+  background: rgba(77, 220, 245, 0.14);
+  color: var(--lab-cyan);
+}
+
+.lab-body nav a[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px var(--lab-line);
+}
+
+.lab-body .github-link {
+  border-color: var(--lab-line);
+}
+
+.lab-body .github-link:hover {
+  background: rgba(77, 220, 245, 0.14);
+  border-color: var(--lab-cyan);
+}
+
+.lab-body a:focus-visible,
+.lab-body button:focus-visible {
+  outline: 2px solid var(--lab-cyan);
+  outline-offset: 3px;
+}
+
+.lab-body #site-footer {
+  border-top: 1px solid var(--lab-line);
+  background: rgba(5, 11, 24, 0.96);
+  color: var(--lab-dim);
+}
+
+.lab-body #site-footer .github-link {
+  color: var(--lab-bright);
+}
+
+.lab-body #site-footer .github-link:hover {
+  background: rgba(77, 220, 245, 0.14);
+  color: var(--lab-cyan);
+  border-color: var(--lab-cyan);
+}
+
+.lab-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(1060px, calc(100% - 2rem));
+  min-height: calc(100vh - 9rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+
+.lab-frame,
+.lab-corners {
+  border: 1px solid var(--lab-line);
+  background-color: var(--lab-surface);
+  background-image:
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan));
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+  background-size:
+    18px 1px, 1px 18px, 18px 1px, 1px 18px,
+    18px 1px, 1px 18px, 18px 1px, 1px 18px;
+  background-repeat: no-repeat;
+}
+
+.lab-frame {
+  flex: 1;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  box-shadow: 0 0 36px rgba(27, 194, 224, 0.08);
+}
+
+.lab-meta,
+.lab-meta-state,
+.lab-panel-heading,
+.lab-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lab-meta {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--lab-line);
+  color: var(--lab-cyan);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lab-meta-state {
+  color: var(--lab-dim);
+  letter-spacing: 0;
+  text-align: right;
+  text-transform: none;
+}
+
+.lab-status-light {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 10px var(--lab-cyan);
+}
+
+.lab-boot {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  min-height: 28rem;
+}
+
+.lab-label {
+  margin: 0 0 0.6rem;
+  color: var(--lab-cyan);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+.lab-boot-output {
+  min-height: 5.5rem;
+  margin: 0;
+  color: var(--lab-bright);
+  font: inherit;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.lab-boot-output::after {
+  content: "_";
+  animation: lab-caret 0.8s step-end infinite;
+}
+
+.lab-hub {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.lab-heading {
+  margin-bottom: 1.25rem;
+}
+
+.lab-heading h1 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.lab-status-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.lab-status-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.lab-status-label {
+  color: var(--lab-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.lab-status-item strong,
+.lab-status-item time {
+  color: var(--lab-bright);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.lab-progress-label {
+  margin-bottom: 0.45rem;
+  color: var(--lab-dim);
+  font-size: 0.7rem;
+}
+
+.lab-progress-track {
+  height: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.8);
+}
+
+.lab-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 12px var(--lab-cyan);
+  transition: width 180ms ease;
+}
+
+.lab-orbit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(8rem, auto));
+  align-items: center;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(100%, 850px);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem) 0;
+}
+
+.lab-ring {
+  position: relative;
+  display: grid;
+  grid-area: 2 / 2;
+  width: clamp(12rem, 25vw, 18rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--lab-line);
+  border-top-color: var(--lab-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(124, 238, 255, 0.16), inset 0 0 24px rgba(124, 238, 255, 0.08);
+  animation: lab-spin 18s linear infinite;
+}
+
+.lab-ring-inner {
+  width: 72%;
+  height: 72%;
+  border: 1px solid rgba(124, 238, 255, 0.7);
+  border-right-color: transparent;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(124, 238, 255, 0.12);
+  animation: lab-spin-reverse 12s linear infinite;
+}
+
+.lab-ring-core {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--lab-bright);
+  border-radius: 50%;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 18px var(--lab-cyan);
+}
+
+.lab-module {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.7rem;
+  width: min(100%, 14rem);
+  min-height: 5rem;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  background-color: rgba(8, 20, 38, 0.92);
+  background-image:
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan)),
+    linear-gradient(var(--lab-cyan), var(--lab-cyan));
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+  background-repeat: no-repeat;
+  color: var(--lab-bright);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-module:disabled {
+  border-color: rgba(87, 206, 232, 0.2);
+  color: var(--lab-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lab-module:not(:disabled):hover {
+  border-color: var(--lab-cyan);
+  background-color: rgba(77, 220, 245, 0.14);
+  box-shadow: 0 0 16px rgba(124, 238, 255, 0.14);
+}
+
+.lab-module-number {
+  grid-row: span 2;
+  color: var(--lab-cyan);
+  font-size: 0.75rem;
+}
+
+.lab-module-name {
+  font-size: 0.9rem;
+}
+
+.lab-module-state {
+  color: var(--lab-dim);
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+}
+
+.lab-module-identity {
+  grid-area: 1 / 2;
+}
+
+.lab-module-logic {
+  grid-area: 2 / 3;
+}
+
+.lab-module-robotics {
+  grid-area: 3 / 2;
+}
+
+.lab-module-physics {
+  grid-area: 2 / 1;
+}
+
+.lab-module-panel {
+  min-height: 28rem;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.lab-assistant {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.lab-assistant-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lab-assistant-heading .lab-label {
+  margin-bottom: 0.35rem;
+}
+
+.lab-assistant-heading h2 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: 1.15rem;
+}
+
+.lab-assistant-voice {
+  color: var(--lab-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.lab-assistant-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 15rem;
+  min-height: 8rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.65);
+  list-style: none;
+  scroll-behavior: smooth;
+}
+
+.lab-chat-message {
+  max-width: 90%;
+  padding: 0.55rem 0.7rem;
+  border-left: 2px solid var(--lab-line);
+  background: rgba(8, 20, 38, 0.8);
+}
+
+.lab-chat-nova {
+  align-self: flex-start;
+  border-left-color: var(--lab-cyan);
+}
+
+.lab-chat-user {
+  align-self: flex-end;
+  border-left: 0;
+  border-right: 2px solid var(--lab-line);
+  text-align: right;
+}
+
+.lab-chat-speaker {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--lab-cyan);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.lab-chat-message p {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lab-chat-text a {
+  color: var(--lab-cyan);
+  text-decoration-color: rgba(124, 238, 255, 0.5);
+  text-underline-offset: 0.15em;
+}
+
+.lab-assistant-skip {
+  min-height: 2.5rem;
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(77, 220, 245, 0.08);
+  color: var(--lab-cyan);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-assistant-skip:hover {
+  border-color: var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.16);
+}
+
+.lab-assistant-commands {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.lab-assistant-commands button,
+.lab-assistant-console button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  background: rgba(77, 220, 245, 0.08);
+  color: var(--lab-bright);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-assistant-commands button:hover,
+.lab-assistant-console button:hover {
+  border-color: var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.18);
+}
+
+.lab-assistant-console {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.lab-assistant-console input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  background: rgba(2, 8, 18, 0.8);
+  color: var(--lab-bright);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.lab-assistant-console input::placeholder {
+  color: var(--lab-dim);
+  opacity: 1;
+}
+
+.lab-assistant-console input:focus-visible {
+  outline: 2px solid var(--lab-cyan);
+  outline-offset: 2px;
+}
+
+.lab-assistant-console button {
+  min-width: 5rem;
+}
+
+.lab-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.lab-panel-heading h2 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.lab-close {
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--lab-cyan);
+  border-radius: 0;
+  background: rgba(77, 220, 245, 0.12);
+  color: var(--lab-bright);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-close:hover {
+  background: rgba(77, 220, 245, 0.24);
+}
+
+.lab-module-message {
+  margin: clamp(3rem, 12vw, 8rem) 0 0;
+  color: var(--lab-cyan);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  text-align: center;
+}
+
+.lab-logic {
+  margin-top: 1.5rem;
+}
+
+.lab-logic h3 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+}
+
+.logic-instruction,
+.logic-hint {
+  margin: 0.6rem 0 0;
+  color: var(--lab-dim);
+  font-size: 0.85rem;
+}
+
+.logic-hint {
+  color: var(--lab-cyan);
+}
+
+.logic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 0.8fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.logic-circuit-panel,
+.logic-table-panel {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.5);
+}
+
+.logic-circuit {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.logic-wire-base,
+.logic-signal {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logic-wire-base {
+  stroke: rgba(87, 206, 232, 0.4);
+  stroke-width: 4;
+}
+
+.logic-signal {
+  stroke: var(--lab-cyan);
+  stroke-dasharray: 12 12;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 4px var(--lab-cyan));
+  opacity: 0;
+}
+
+.logic-signal.is-on {
+  animation: logic-signal-flow 0.8s linear infinite;
+  opacity: 1;
+}
+
+.logic-switch {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.logic-switch:focus-visible .logic-switch-frame {
+  stroke: var(--lab-cyan);
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+}
+
+.logic-switch-frame {
+  fill: rgba(8, 20, 38, 0.95);
+  stroke: var(--lab-line);
+  stroke-width: 2;
+}
+
+.logic-switch-name,
+.logic-switch-value,
+.logic-gate-label,
+.logic-output-label {
+  fill: var(--lab-bright);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.logic-switch-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.logic-switch-track {
+  fill: rgba(2, 8, 18, 0.9);
+  stroke: var(--lab-line);
+  stroke-width: 2;
+}
+
+.logic-switch[aria-checked="true"] .logic-switch-track {
+  fill: rgba(77, 220, 245, 0.18);
+  stroke: var(--lab-cyan);
+}
+
+.logic-switch-knob {
+  fill: var(--lab-dim);
+  stroke: var(--lab-bright);
+  stroke-width: 1;
+}
+
+.logic-switch[aria-checked="true"] .logic-switch-knob {
+  fill: var(--lab-cyan);
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+}
+
+.logic-switch-value {
+  fill: var(--lab-cyan);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.logic-gate-outline {
+  fill: rgba(8, 20, 38, 0.75);
+  stroke: var(--lab-cyan);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.logic-gate-label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.logic-output-lamp {
+  fill: rgba(2, 8, 18, 0.95);
+  stroke: var(--lab-line);
+  stroke-width: 3;
+}
+
+.logic-output-lamp.is-on {
+  fill: var(--lab-cyan);
+  stroke: var(--lab-bright);
+  filter: drop-shadow(0 0 8px var(--lab-cyan));
+}
+
+.logic-output-label {
+  fill: var(--lab-dim);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.logic-live-output {
+  margin: 0.4rem 0 0;
+  color: var(--lab-cyan);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.logic-truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--lab-bright);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.logic-truth-table caption {
+  margin-bottom: 0.6rem;
+  color: var(--lab-cyan);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.logic-truth-table th,
+.logic-truth-table td {
+  padding: 0.55rem 0.3rem;
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.logic-truth-table thead th {
+  color: var(--lab-dim);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.logic-truth-table tbody tr.is-current {
+  background: rgba(77, 220, 245, 0.14);
+  color: var(--lab-bright);
+  box-shadow: inset 2px 0 var(--lab-cyan);
+}
+
+.logic-truth-table tbody tr.is-tested td:last-child {
+  color: var(--lab-cyan);
+}
+
+.logic-check {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.logic-complete {
+  margin: 1rem 0 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.12);
+  color: var(--lab-cyan);
+  font-weight: 700;
+  text-align: center;
+}
+
+.logic-complete[hidden],
+.lab-logic[hidden] {
+  display: none;
+}
+
+.lab-robotics {
+  margin-top: 1.5rem;
+}
+
+.lab-robotics h3 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+}
+
+.robotics-instruction {
+  margin: 0.6rem 0 1rem;
+  color: var(--lab-dim);
+  font-size: 0.85rem;
+}
+
+.robotics-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.robotics-track-panel,
+.robotics-console {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.5);
+}
+
+.robotics-track-svg {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--lab-line);
+  background: #050b18;
+}
+
+.robotics-floor {
+  fill: #02060e;
+}
+
+.robotics-floor-grid {
+  fill: url(#robotics-floor-grid);
+  opacity: 0.35;
+}
+
+.robotics-floor-grid-line {
+  fill: none;
+  stroke: rgba(87, 206, 232, 0.2);
+  stroke-width: 1;
+}
+
+.robotics-track-edge,
+.robotics-branch-edge,
+.robotics-track-surface,
+.robotics-branch-surface,
+.robotics-track-glow,
+.robotics-branch-glow,
+.robotics-track-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.robotics-track-edge {
+  stroke: rgba(87, 206, 232, 0.28);
+  stroke-width: 108;
+}
+
+.robotics-track-surface {
+  stroke: #07101d;
+  stroke-width: 96;
+}
+
+.robotics-track-glow {
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+  opacity: 0.24;
+  stroke: var(--lab-cyan);
+  stroke-width: var(--robotics-line-glow-width, 40);
+}
+
+.robotics-track-line {
+  filter: drop-shadow(0 0 3px var(--lab-cyan));
+  stroke: var(--lab-cyan);
+  stroke-width: var(--robotics-line-width, 28);
+}
+
+.robotics-track-marker {
+  fill: var(--lab-bright);
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+}
+
+.robotics-branch-end {
+  fill: #02060e;
+  stroke: var(--lab-cyan);
+  stroke-width: 2;
+}
+
+.robotics-wheel {
+  fill: #23465b;
+  stroke: var(--lab-cyan);
+  stroke-width: 1;
+}
+
+.robotics-body {
+  fill: #102a3d;
+  stroke: var(--lab-bright);
+  stroke-width: 2;
+}
+
+.robotics-robot-nose,
+.robotics-robot-sensor,
+.robotics-robot-light {
+  fill: var(--lab-cyan);
+  filter: drop-shadow(0 0 4px var(--lab-cyan));
+}
+
+.robotics-sensor-panel,
+.robotics-progress-panel {
+  padding: 0.85rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(8, 20, 38, 0.75);
+}
+
+.robotics-panel-label {
+  color: var(--lab-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.robotics-sensor-readout {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+}
+
+.robotics-sensor-readout strong {
+  color: var(--lab-bright);
+  font-size: 1rem;
+}
+
+.robotics-sensor-indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 50%;
+  background: rgba(2, 8, 18, 0.9);
+}
+
+.robotics-sensor-indicator.is-line {
+  border-color: var(--lab-cyan);
+  background: var(--lab-cyan);
+  box-shadow: 0 0 10px var(--lab-cyan);
+}
+
+.robotics-sensor-indicator.is-floor {
+  border-color: var(--lab-dim);
+  background: #172033;
+}
+
+.robotics-progress-panel {
+  margin-top: 0.75rem;
+}
+
+.robotics-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  color: var(--lab-dim);
+  font-size: 0.75rem;
+}
+
+.robotics-progress-track {
+  height: 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.9);
+}
+
+.robotics-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 12px var(--lab-cyan);
+  transition: width 100ms linear;
+}
+
+.robotics-status {
+  min-height: 2.5rem;
+  margin: 0.85rem 0;
+  color: var(--lab-cyan);
+  font-size: 0.85rem;
+}
+
+.robotics-steering {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.robotics-steer-button,
+.robotics-restart {
+  min-height: 3.5rem;
+  padding: 0.65rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  background: rgba(77, 220, 245, 0.1);
+  color: var(--lab-bright);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.robotics-steer-button:hover,
+.robotics-steer-button:active,
+.robotics-restart:hover {
+  border-color: var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.22);
+}
+
+.robotics-restart {
+  width: 100%;
+  margin-top: 0.65rem;
+  touch-action: manipulation;
+}
+
+.robotics-complete {
+  margin: 0.75rem 0 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.12);
+  color: var(--lab-cyan);
+  font-weight: 700;
+  text-align: center;
+}
+
+.robotics-complete[hidden],
+.robotics-restart[hidden],
+.lab-robotics[hidden] {
+  display: none;
+}
+
+.lab-physics {
+  margin-top: 1.5rem;
+}
+
+.lab-physics h3 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+}
+
+.physics-instruction {
+  margin: 0.6rem 0 1rem;
+  color: var(--lab-dim);
+}
+
+.physics-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 0.8fr);
+  gap: 0.8rem;
+}
+
+.physics-plot-panel,
+.physics-controls-panel {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.5);
+}
+
+.physics-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.physics-sky {
+  fill: #040a14;
+}
+
+.physics-grid {
+  fill: url(#physics-grid-pattern);
+  opacity: 0.48;
+}
+
+.physics-grid-line {
+  fill: none;
+  stroke: rgba(87, 206, 232, 0.18);
+  stroke-width: 1;
+}
+
+.physics-ground {
+  fill: #07101d;
+}
+
+.physics-ground-line {
+  fill: none;
+  stroke: rgba(124, 238, 255, 0.65);
+  stroke-width: 2;
+}
+
+.physics-target-outline,
+.physics-target-inner {
+  fill: rgba(77, 220, 245, 0.08);
+  stroke: var(--lab-cyan);
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+}
+
+.physics-target-outline {
+  stroke-width: 3;
+}
+
+.physics-target-inner {
+  fill: rgba(77, 220, 245, 0.16);
+  stroke-width: 2;
+}
+
+.physics-target-core,
+.physics-muzzle {
+  fill: var(--lab-bright);
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+}
+
+.physics-target-label {
+  fill: var(--lab-cyan);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.physics-preview,
+.physics-trail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.physics-preview {
+  stroke: rgba(124, 238, 255, 0.65);
+  stroke-dasharray: 2 9;
+  stroke-width: 2;
+}
+
+.physics-trail {
+  filter: drop-shadow(0 0 5px var(--lab-cyan));
+  stroke: url(#physics-trail-gradient);
+  stroke-width: 4;
+}
+
+.physics-projectile {
+  fill: var(--lab-bright);
+  filter: drop-shadow(0 0 6px var(--lab-cyan));
+}
+
+.physics-launcher-body {
+  fill: #102a3d;
+  stroke: var(--lab-bright);
+  stroke-width: 2;
+}
+
+.physics-launcher-wheel {
+  fill: #23465b;
+  stroke: var(--lab-cyan);
+  stroke-width: 2;
+}
+
+.physics-barrel {
+  stroke: var(--lab-cyan);
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.physics-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.physics-slider-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--lab-bright);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.physics-slider-label output {
+  color: var(--lab-cyan);
+  white-space: nowrap;
+}
+
+.physics-slider-control input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--lab-cyan);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.physics-slider-control input[type="range"]:focus-visible {
+  outline: 2px solid var(--lab-cyan);
+  outline-offset: 2px;
+}
+
+.physics-launch {
+  min-height: 3.5rem;
+  padding: 0.65rem;
+  border: 1px solid var(--lab-cyan);
+  border-radius: 0;
+  background: rgba(77, 220, 245, 0.14);
+  color: var(--lab-bright);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.physics-launch:hover:not(:disabled) {
+  background: rgba(77, 220, 245, 0.26);
+}
+
+.physics-launch:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.physics-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.physics-readouts div {
+  min-width: 0;
+  padding: 0.65rem 0.45rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(5, 11, 24, 0.6);
+}
+
+.physics-readouts dt {
+  color: var(--lab-dim);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.physics-readouts dd {
+  margin: 0.4rem 0 0;
+  color: var(--lab-cyan);
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.physics-status {
+  min-height: 3rem;
+  margin: 0;
+  color: var(--lab-cyan);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.physics-complete {
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.12);
+  color: var(--lab-cyan);
+  font-weight: 700;
+  text-align: center;
+}
+
+.physics-complete[hidden],
+.lab-physics[hidden] {
+  display: none;
+}
+
+.lab-finale-active {
+  overflow: hidden;
+}
+
+.lab-finale {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background-color: rgba(3, 8, 18, 0.98);
+  background-image:
+    linear-gradient(rgba(67, 151, 185, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 151, 185, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.lab-finale[hidden] {
+  display: none;
+}
+
+.lab-finale-panel {
+  width: min(780px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  animation: lab-finale-enter 550ms ease-out both;
+}
+
+.lab-finale-panel h1 {
+  margin: 0;
+  color: var(--lab-bright);
+  font-size: clamp(1.7rem, 6vw, 2.7rem);
+  line-height: 1.1;
+}
+
+.lab-finale-status {
+  margin: 0.7rem 0 1.2rem;
+  color: var(--lab-dim);
+  font-size: 0.9rem;
+}
+
+.lab-finale-progress {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.65);
+}
+
+.lab-finale-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+  color: var(--lab-cyan);
+  font-size: 0.7rem;
+}
+
+.lab-finale-progress-track {
+  height: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--lab-line);
+  background: rgba(2, 8, 18, 0.85);
+}
+
+.lab-finale-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 12px var(--lab-cyan);
+  animation: lab-finale-progress 700ms ease-out both;
+}
+
+.lab-finale-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-finale-facts li {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--lab-line);
+  background: rgba(8, 20, 38, 0.78);
+  color: var(--lab-bright);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  animation: lab-finale-enter 450ms ease-out both;
+}
+
+.lab-finale-facts li:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.lab-finale-facts li:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.lab-finale-facts li:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.lab-finale-nova {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  padding: 0.8rem;
+  border-left: 2px solid var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.08);
+  color: var(--lab-cyan);
+  font-size: 0.82rem;
+}
+
+.lab-finale-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.lab-finale-actions a,
+.lab-finale-actions button {
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  background: rgba(77, 220, 245, 0.1);
+  color: var(--lab-bright);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-finale-actions a:hover,
+.lab-finale-actions button:hover {
+  border-color: var(--lab-cyan);
+  background: rgba(77, 220, 245, 0.22);
+}
+
+.lab-finale-plain-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--lab-cyan);
+  font-size: 0.8rem;
+  text-decoration-color: rgba(124, 238, 255, 0.5);
+  text-underline-offset: 0.2em;
+}
+
+@keyframes lab-finale-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lab-finale-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.lab-plain-link {
+  align-self: flex-start;
+  margin-top: 1.5rem;
+  color: var(--lab-cyan);
+  text-decoration-color: rgba(124, 238, 255, 0.5);
+  text-underline-offset: 0.2em;
+}
+
+.lab-plain-link:hover {
+  color: var(--lab-bright);
+}
+
+.lab-boot[hidden],
+.lab-hub[hidden],
+.lab-module-panel[hidden],
+.lab-assistant[hidden],
+.lab-assistant-skip[hidden] {
+  display: none;
+}
+
+@keyframes lab-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lab-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes lab-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes logic-signal-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lab-meta-state {
+    text-align: left;
+  }
+
+  .lab-status-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-status-progress {
+    grid-column: 1 / -1;
+  }
+
+  .lab-orbit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .lab-ring {
+    grid-area: 1 / 1 / 2 / -1;
+    width: clamp(8rem, 38vw, 12rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .lab-module {
+    grid-area: auto;
+    width: 100%;
+    min-height: 5.5rem;
+  }
+
+  .lab-module-panel {
+    min-height: 24rem;
+  }
+
+  .lab-assistant-commands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lab-chat-message {
+    max-width: 100%;
+  }
+
+  .logic-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logic-circuit-panel {
+    padding: 0.35rem;
+  }
+
+  .logic-truth-table th,
+  .logic-truth-table td {
+    padding: 0.55rem 0.2rem;
+  }
+
+  .robotics-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .robotics-track-panel {
+    padding: 0.35rem;
+  }
+
+  .robotics-track-svg {
+    width: min(100%, 22rem);
+  }
+
+  .robotics-console {
+    padding: 0.65rem;
+  }
+
+  .robotics-steer-button,
+  .robotics-restart {
+    min-height: 3.5rem;
+  }
+
+  .physics-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .physics-plot-panel {
+    padding: 0.35rem;
+  }
+
+  .lab-finale {
+    align-items: start;
+    padding: 0.75rem;
+  }
+
+  .lab-finale-panel {
+    max-height: calc(100vh - 1.5rem);
+    padding: 1rem;
+  }
+
+  .lab-finale-facts,
+  .lab-finale-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .lab-frame {
+    padding: 1rem;
+  }
+
+  .lab-module {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .lab-module-number {
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-ring,
+  .lab-ring-inner,
+  .lab-boot-output::after {
+    animation: none;
+  }
+
+  .lab-progress-fill {
+    transition: none;
+  }
+
+  .lab-assistant-transcript {
+    scroll-behavior: auto;
+  }
+
+  .lab-assistant-commands button,
+  .lab-assistant-console button,
+  .lab-assistant-skip {
+    transition: none;
+  }
+
+  .logic-signal.is-on {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  .robotics-progress-fill {
+    transition: none;
+  }
+
+  .physics-projectile {
+    transition: none;
+  }
+
+  .lab-finale-panel,
+  .lab-finale-progress-fill,
+  .lab-finale-facts li {
+    animation: none;
+  }
+}

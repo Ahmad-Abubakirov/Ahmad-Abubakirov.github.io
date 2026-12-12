@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmad Abubakirov | Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lab.css">
+</head>
+<body class="lab-body">
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="lab-shell" aria-labelledby="lab-title">
+      <div class="lab-frame" id="lab-frame">
+        <div class="lab-meta">
+          <span>COMMAND CENTER</span>
+          <span class="lab-meta-state">
+            <span class="lab-status-light" aria-hidden="true"></span>
+            <span id="lab-announcer" role="status" aria-live="polite">Starting command center.</span>
+          </span>
+        </div>
+
+        <div class="lab-boot" id="lab-boot" aria-hidden="true">
+          <p class="lab-label">SYSTEM INITIALIZATION</p>
+          <pre class="lab-boot-output" id="lab-boot-output"></pre>
+        </div>
+
+        <section class="lab-hub" id="lab-hub" aria-labelledby="lab-title" hidden>
+          <div class="lab-heading">
+            <div>
+              <p class="lab-label">COMMAND HUB / ONLINE</p>
+              <h1 id="lab-title">Select a module</h1>
+            </div>
+          </div>
+
+          <div class="lab-status-panel lab-corners" aria-label="Command center status">
+            <div class="lab-status-item">
+              <span class="lab-status-label">MODULES ONLINE</span>
+              <strong id="modules-online">0 of 4</strong>
+            </div>
+            <div class="lab-status-item">
+              <span class="lab-status-label">SYSTEM LEVEL</span>
+              <strong id="system-level">LEVEL 0</strong>
+            </div>
+            <div class="lab-status-item">
+              <span class="lab-status-label">LOCAL TIME</span>
+              <time id="hub-clock">--:--:--</time>
+            </div>
+            <div class="lab-status-item lab-status-progress">
+              <div class="lab-progress-label">
+                <span class="lab-status-label">HUB PROGRESS</span>
+                <span id="modules-progress-text">0%</span>
+              </div>
+              <div
+                class="lab-progress-track"
+                id="modules-progress"
+                role="progressbar"
+                aria-label="Modules online"
+                aria-valuemin="0"
+                aria-valuemax="4"
+                aria-valuenow="0"
+                aria-valuetext="0 of 4 modules online"
+              >
+                <span class="lab-progress-fill" id="modules-progress-fill"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-orbit" aria-label="Command center modules">
+            <div class="lab-ring" aria-hidden="true">
+              <span class="lab-ring-inner"></span>
+              <span class="lab-ring-core"></span>
+            </div>
+
+            <button class="lab-module lab-module-identity" type="button" data-module="identity">
+              <span class="lab-module-number">01</span>
+              <span class="lab-module-name">Identity</span>
+              <span class="lab-module-state" id="identity-state">AVAILABLE</span>
+            </button>
+            <button class="lab-module lab-module-logic" type="button" data-module="logic" disabled>
+              <span class="lab-module-number">02</span>
+              <span class="lab-module-name">Logic Lab</span>
+              <span class="lab-module-state" id="logic-state">LOCKED</span>
+            </button>
+            <button class="lab-module lab-module-robotics" type="button" data-module="robotics" disabled>
+              <span class="lab-module-number">03</span>
+              <span class="lab-module-name">Robotics Bay</span>
+              <span class="lab-module-state" id="robotics-state">LOCKED</span>
+            </button>
+            <button class="lab-module lab-module-physics" type="button" data-module="physics" disabled>
+              <span class="lab-module-number">04</span>
+              <span class="lab-module-name">Physics Range</span>
+              <span class="lab-module-state" id="physics-state">LOCKED</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="lab-module-panel lab-corners" id="module-panel" aria-labelledby="module-title" aria-describedby="module-message" hidden>
+          <div class="lab-panel-heading">
+            <div>
+              <p class="lab-label" id="module-number">MODULE 01</p>
+              <h2 id="module-title">Identity</h2>
+            </div>
+            <button class="lab-close" id="module-close" type="button">Close</button>
+          </div>
+          <p class="lab-module-message" id="module-message">Module coming soon</p>
+          <section class="lab-logic" id="logic-lab" aria-labelledby="logic-heading" hidden>
+            <h3 id="logic-heading">Test every input combination</h3>
+            <p class="logic-instruction">Tap the switches to test all four input combinations.</p>
+            <p class="logic-hint">XOR gives 1 only when the inputs differ.</p>
+
+            <div class="logic-layout">
+              <div class="logic-circuit-panel">
+                <svg class="logic-circuit" viewBox="0 0 690 330" role="group" aria-labelledby="logic-circuit-title logic-circuit-description">
+                  <title id="logic-circuit-title">Interactive XOR circuit</title>
+                  <desc id="logic-circuit-description">Toggle input A and input B to see their signal paths and the XOR output lamp.</desc>
+
+                  <path class="logic-wire-base" d="M180 83H252C280 83 290 115 309 132"></path>
+                  <path class="logic-wire-base" d="M180 247H252C280 247 290 215 309 198"></path>
+                  <path class="logic-wire-base" d="M415 165H573"></path>
+                  <path class="logic-signal" id="logic-signal-a" d="M180 83H252C280 83 290 115 309 132"></path>
+                  <path class="logic-signal" id="logic-signal-b" d="M180 247H252C280 247 290 215 309 198"></path>
+                  <path class="logic-signal" id="logic-signal-output" d="M415 165H573"></path>
+
+                  <g class="logic-switch" id="logic-switch-a" role="switch" aria-label="Input A" aria-checked="false" tabindex="0">
+                    <rect class="logic-switch-frame" x="30" y="23" width="150" height="120" rx="4"></rect>
+                    <text class="logic-switch-name" x="46" y="88">A</text>
+                    <rect class="logic-switch-track" x="82" y="70" width="60" height="26" rx="13"></rect>
+                    <circle class="logic-switch-knob" id="logic-knob-a" cx="96" cy="83" r="9"></circle>
+                    <text class="logic-switch-value" id="logic-value-a" x="158" y="88" text-anchor="end">0</text>
+                  </g>
+
+                  <g class="logic-switch" id="logic-switch-b" role="switch" aria-label="Input B" aria-checked="false" tabindex="0">
+                    <rect class="logic-switch-frame" x="30" y="187" width="150" height="120" rx="4"></rect>
+                    <text class="logic-switch-name" x="46" y="252">B</text>
+                    <rect class="logic-switch-track" x="82" y="234" width="60" height="26" rx="13"></rect>
+                    <circle class="logic-switch-knob" id="logic-knob-b" cx="96" cy="247" r="9"></circle>
+                    <text class="logic-switch-value" id="logic-value-b" x="158" y="252" text-anchor="end">0</text>
+                  </g>
+
+                  <path class="logic-gate-outline" d="M300 102C320 128 320 202 300 228M315 102C343 124 370 147 415 165C370 183 343 206 315 228C330 205 338 185 338 165C338 145 330 125 315 102Z"></path>
+                  <text class="logic-gate-label" x="360" y="170" text-anchor="middle">XOR</text>
+
+                  <circle class="logic-output-lamp" id="logic-output-lamp" cx="590" cy="165" r="17"></circle>
+                  <text class="logic-output-label" x="590" y="207" text-anchor="middle">OUTPUT</text>
+                </svg>
+                <p class="logic-live-output" id="logic-live-output" role="status" aria-live="polite">A = 0, B = 0, A XOR B = 0</p>
+              </div>
+
+              <div class="logic-table-panel">
+                <table class="logic-truth-table">
+                  <caption>Truth table</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">A</th>
+                      <th scope="col">B</th>
+                      <th scope="col">A XOR B</th>
+                      <th scope="col">Tested</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-combination="00">
+                      <td>0</td><td>0</td><td>0</td>
+                      <td><span class="logic-check" aria-label="Tested" hidden>✓</span></td>
+                    </tr>
+                    <tr data-combination="01">
+                      <td>0</td><td>1</td><td>1</td>
+                      <td><span class="logic-check" aria-label="Tested" hidden>✓</span></td>
+                    </tr>
+                    <tr data-combination="10">
+                      <td>1</td><td>0</td><td>1</td>
+                      <td><span class="logic-check" aria-label="Tested" hidden>✓</span></td>
+                    </tr>
+                    <tr data-combination="11">
+                      <td>1</td><td>1</td><td>0</td>
+                      <td><span class="logic-check" aria-label="Tested" hidden>✓</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="logic-complete" id="logic-complete" role="status" aria-live="polite" hidden>Logic Lab online</p>
+              </div>
+            </div>
+          </section>
+          <section class="lab-robotics" id="robotics-bay" aria-labelledby="robotics-heading" hidden>
+            <h3 id="robotics-heading">Line follower</h3>
+            <p class="robotics-instruction">Hold Left or Right to steer the robot along the glowing line.</p>
+
+            <div class="robotics-layout">
+              <div class="robotics-track-panel">
+                <svg class="robotics-track-svg" viewBox="0 0 360 640" role="img" aria-labelledby="robotics-track-title robotics-track-description">
+                  <title id="robotics-track-title">Line follower track</title>
+                  <desc id="robotics-track-description">A robot follows the main glowing line through a straight start, gentle curves, an S-bend and a junction with a dead-end branch.</desc>
+                  <defs>
+                    <pattern id="robotics-floor-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M24 0H0V24" class="robotics-floor-grid-line"></path>
+                    </pattern>
+                  </defs>
+                  <rect class="robotics-floor" x="0" y="0" width="360" height="640"></rect>
+                  <rect class="robotics-floor-grid" x="0" y="0" width="360" height="640"></rect>
+                  <path class="robotics-track-edge robotics-branch-edge" d="M230 130H130C110 130 100 140 100 160"></path>
+                  <path class="robotics-track-surface robotics-branch-surface" d="M230 130H130C110 130 100 140 100 160"></path>
+                  <path class="robotics-track-glow robotics-branch-glow" d="M230 130H130C110 130 100 140 100 160"></path>
+                  <path class="robotics-track-line robotics-branch-line" d="M230 130H130C110 130 100 140 100 160"></path>
+                  <path class="robotics-track-edge" d="M180 610L180 430C180 380 230 380 230 330C230 280 140 280 140 230C140 180 230 180 230 130C230 90 260 90 260 50L260 44"></path>
+                  <path class="robotics-track-surface" d="M180 610L180 430C180 380 230 380 230 330C230 280 140 280 140 230C140 180 230 180 230 130C230 90 260 90 260 50L260 44"></path>
+                  <path class="robotics-track-glow" d="M180 610L180 430C180 380 230 380 230 330C230 280 140 280 140 230C140 180 230 180 230 130C230 90 260 90 260 50L260 44"></path>
+                  <path class="robotics-track-line" id="robotics-track-line" d="M180 610L180 430C180 380 230 380 230 330C230 280 140 280 140 230C140 180 230 180 230 130C230 90 260 90 260 50L260 44"></path>
+                  <circle class="robotics-track-marker" cx="180" cy="610" r="7"></circle>
+                  <circle class="robotics-track-marker" cx="260" cy="44" r="7"></circle>
+                  <circle class="robotics-branch-end" cx="100" cy="160" r="5"></circle>
+
+                  <g class="robotics-robot" id="robotics-robot" transform="translate(180 610)" aria-hidden="true">
+                    <rect class="robotics-wheel" x="-21" y="-15" width="7" height="13" rx="2"></rect>
+                    <rect class="robotics-wheel" x="14" y="-15" width="7" height="13" rx="2"></rect>
+                    <rect class="robotics-wheel" x="-21" y="3" width="7" height="13" rx="2"></rect>
+                    <rect class="robotics-wheel" x="14" y="3" width="7" height="13" rx="2"></rect>
+                    <rect class="robotics-body" x="-14" y="-22" width="28" height="44" rx="6"></rect>
+                    <path class="robotics-robot-nose" d="M-8 -22L0 -31L8 -22Z"></path>
+                    <rect class="robotics-robot-sensor" x="-7" y="-17" width="14" height="4" rx="2"></rect>
+                    <circle class="robotics-robot-light" cx="0" cy="7" r="3"></circle>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="robotics-console">
+                <div class="robotics-sensor-panel">
+                  <span class="robotics-panel-label">COLOR SENSOR</span>
+                  <div class="robotics-sensor-readout">
+                    <span class="robotics-sensor-indicator is-line" id="robotics-sensor-indicator" aria-hidden="true"></span>
+                    <strong id="robotics-sensor-reading" aria-live="polite">LINE</strong>
+                  </div>
+                </div>
+
+                <div class="robotics-progress-panel">
+                  <div class="robotics-progress-label">
+                    <span class="robotics-panel-label">TRACK PROGRESS</span>
+                    <span id="robotics-progress-text">0%</span>
+                  </div>
+                  <div
+                    class="robotics-progress-track"
+                    id="robotics-progress"
+                    role="progressbar"
+                    aria-label="Robotics track progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                  >
+                    <span class="robotics-progress-fill" id="robotics-progress-fill"></span>
+                  </div>
+                </div>
+
+                <p class="robotics-status" id="robotics-status" role="status" aria-live="polite">Follow the glowing line.</p>
+
+                <div class="robotics-steering" aria-label="Robot steering controls">
+                  <button class="robotics-steer-button" id="robotics-left" type="button" aria-label="Hold to steer left">Left</button>
+                  <button class="robotics-steer-button" id="robotics-right" type="button" aria-label="Hold to steer right">Right</button>
+                </div>
+                <button class="robotics-restart" id="robotics-restart" type="button" hidden>Restart</button>
+                <p class="robotics-complete" id="robotics-complete" role="status" aria-live="polite" hidden>Robotics Bay online</p>
+              </div>
+            </div>
+          </section>
+          <section class="lab-physics" id="physics-range" aria-labelledby="physics-heading" hidden>
+            <h3 id="physics-heading">Projectile motion</h3>
+            <p class="physics-instruction">Adjust the angle and power, then launch toward the target 100 m away.</p>
+
+            <div class="physics-layout">
+              <div class="physics-plot-panel">
+                <svg
+                  class="physics-plot"
+                  viewBox="0 0 760 360"
+                  role="img"
+                  aria-labelledby="physics-plot-title physics-plot-description"
+                >
+                  <title id="physics-plot-title">Projectile motion range</title>
+                  <desc id="physics-plot-description">A launcher fires a projectile over the ground toward a glowing target at a fixed distance.</desc>
+                  <defs>
+                    <pattern id="physics-grid-pattern" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M30 0H0V30" class="physics-grid-line"></path>
+                    </pattern>
+                    <linearGradient id="physics-trail-gradient" x1="0" x2="1">
+                      <stop offset="0" stop-color="#7ceeff" stop-opacity="0.25"></stop>
+                      <stop offset="1" stop-color="#c8fbff"></stop>
+                    </linearGradient>
+                    <clipPath id="physics-plot-clip">
+                      <rect x="20" y="24" width="720" height="276"></rect>
+                    </clipPath>
+                  </defs>
+
+                  <rect class="physics-sky" x="0" y="0" width="760" height="360"></rect>
+                  <rect class="physics-grid" x="0" y="0" width="760" height="300"></rect>
+                  <rect class="physics-ground" x="0" y="300" width="760" height="60"></rect>
+                  <path class="physics-ground-line" d="M20 300H740"></path>
+
+                  <g class="physics-target" id="physics-target" transform="translate(650 0)">
+                    <ellipse class="physics-target-outline" cx="0" cy="300" rx="33" ry="12"></ellipse>
+                    <ellipse class="physics-target-inner" cx="0" cy="300" rx="17" ry="6"></ellipse>
+                    <circle class="physics-target-core" cx="0" cy="296" r="4"></circle>
+                    <text class="physics-target-label" id="physics-target-label" x="0" y="270" text-anchor="middle">TARGET</text>
+                  </g>
+
+                  <g clip-path="url(#physics-plot-clip)">
+                    <path class="physics-preview" id="physics-preview"></path>
+                    <path class="physics-trail" id="physics-trail"></path>
+                    <circle class="physics-projectile" id="physics-projectile" cx="100" cy="276" r="6" hidden></circle>
+                  </g>
+
+                  <g class="physics-launcher" aria-hidden="true">
+                    <line class="physics-barrel" id="physics-barrel" x1="72" y1="300" x2="100" y2="276"></line>
+                    <rect class="physics-launcher-body" x="48" y="282" width="48" height="18" rx="3"></rect>
+                    <circle class="physics-launcher-wheel" cx="60" cy="300" r="7"></circle>
+                    <circle class="physics-launcher-wheel" cx="85" cy="300" r="7"></circle>
+                    <circle class="physics-muzzle" cx="100" cy="276" r="5"></circle>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="physics-controls-panel">
+                <div class="physics-slider-control">
+                  <div class="physics-slider-label">
+                    <label for="physics-angle">Angle</label>
+                    <output id="physics-angle-value" for="physics-angle">45°</output>
+                  </div>
+                  <input id="physics-angle" type="range" min="10" max="80" step="1" value="45">
+                </div>
+
+                <div class="physics-slider-control">
+                  <div class="physics-slider-label">
+                    <label for="physics-power">Power</label>
+                    <output id="physics-power-value" for="physics-power">29</output>
+                  </div>
+                  <input id="physics-power" type="range" min="10" max="50" step="0.1" value="29">
+                </div>
+
+                <button class="physics-launch" id="physics-launch" type="button">Launch</button>
+
+                <dl class="physics-readouts">
+                  <div>
+                    <dt>FLIGHT TIME</dt>
+                    <dd id="physics-flight-time">-- s</dd>
+                  </div>
+                  <div>
+                    <dt>MAX HEIGHT</dt>
+                    <dd id="physics-max-height">-- m</dd>
+                  </div>
+                  <div>
+                    <dt>ATTEMPTS</dt>
+                    <dd id="physics-attempts">0</dd>
+                  </div>
+                </dl>
+
+                <p class="physics-status" id="physics-status" role="status" aria-live="polite">Adjust the sliders and take a shot.</p>
+                <p class="physics-complete" id="physics-complete" role="status" aria-live="polite" hidden>Physics Range online</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="lab-assistant lab-corners" id="lab-assistant" aria-labelledby="assistant-title" hidden>
+          <div class="lab-assistant-heading">
+            <div>
+              <p class="lab-label">COMMAND ASSISTANT</p>
+              <h2 id="assistant-title">NOVA</h2>
+            </div>
+            <span class="lab-assistant-voice">VOICE OFF</span>
+          </div>
+
+          <ol class="lab-assistant-transcript" id="assistant-transcript" aria-label="Conversation with NOVA"></ol>
+          <p class="lab-sr-only" id="assistant-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button class="lab-assistant-skip" id="assistant-skip" type="button" hidden>Skip typing</button>
+
+          <div class="lab-assistant-commands" role="group" aria-label="Quick commands">
+            <button type="button" data-command="help">help</button>
+            <button type="button" data-command="about">about</button>
+            <button type="button" data-command="projects">projects</button>
+            <button type="button" data-command="medals">medals</button>
+            <button type="button" data-command="robotics">robotics</button>
+            <button type="button" data-command="logic">logic</button>
+          </div>
+
+          <form class="lab-assistant-console" id="assistant-form">
+            <label class="lab-sr-only" for="assistant-input">Enter a command</label>
+            <input id="assistant-input" name="command" type="text" maxlength="80" autocomplete="off" placeholder="Type a command">
+            <button type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+
+      <a class="lab-plain-link" href="about.html">Skip game and read the plain version</a>
+
+      <section
+        class="lab-finale"
+        id="lab-finale"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="finale-title"
+        aria-describedby="finale-status"
+        hidden
+      >
+        <div class="lab-finale-panel lab-corners">
+          <p class="lab-label">FINAL SYSTEM REPORT</p>
+          <h1 id="finale-title">All systems online</h1>
+          <p class="lab-finale-status" id="finale-status">All four modules are online.</p>
+
+          <div class="lab-finale-progress">
+            <div class="lab-finale-progress-label">
+              <span>MODULES ONLINE</span>
+              <span>100%</span>
+            </div>
+            <div
+              class="lab-finale-progress-track"
+              role="progressbar"
+              aria-label="Final module progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              aria-valuetext="100 percent complete"
+            >
+              <span class="lab-finale-progress-fill"></span>
+            </div>
+          </div>
+
+          <ol class="lab-finale-facts" aria-label="Unlocked facts">
+            <li>I am an undergraduate computer engineering student at ADA University, interested in physics, brain-computer interfaces, robotics and AI.</li>
+            <li>I built the XOR gate myself in our Logic Gates project.</li>
+            <li>We programmed LEGO EV3 robots to follow lines on two different tracks.</li>
+            <li>I won a bronze medal (2024) and a silver medal (2025) in republic subject olympiads in physics.</li>
+          </ol>
+
+          <p class="lab-finale-nova"><strong>NOVA</strong><span>All systems online. Thanks for exploring.</span></p>
+
+          <div class="lab-finale-actions">
+            <a href="projects.html">View my projects</a>
+            <a href="https://github.com/Ahmad-Abubakirov/Ahmad-Abubakirov.github.io" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            <button id="finale-play-again" type="button">Play again</button>
+          </div>
+
+          <a class="lab-finale-plain-link" href="about.html">Skip game and read the plain version</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/script.js"></script>
+  <script src="js/lab/main.js"></script>
+  <script src="js/lab/assistant.js"></script>
+  <script src="js/lab/logic.js"></script>
+  <script src="js/lab/robotics.js"></script>
+  <script src="js/lab/physics.js"></script>
+  <script src="js/lab/finale.js"></script>
+</body>
+</html>
