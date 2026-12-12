@@ -4,6 +4,7 @@ const assistantSkip = document.getElementById("assistant-skip");
 const assistantForm = document.getElementById("assistant-form");
 const assistantInput = document.getElementById("assistant-input");
 const quickCommandButtons = document.querySelectorAll("[data-command]");
+const assistantLinkedinUrl = "https://www.linkedin.com/in/ahmad-abubakirov-a70817381?utm_source=share_via&utm_content=profile&utm_medium=member_android";
 
 const replies = {
   about: "Ahmad is an undergraduate computer engineering student at ADA University, interested in physics, brain-computer interfaces, robotics and AI.",
@@ -11,7 +12,8 @@ const replies = {
   logic: "Together with his teammates, Ahmad built the NOT, AND, OR and XOR gates in the Logic Gates project.",
   robotics: "Together with his teammates, Ahmad programmed LEGO EV3 robots to follow lines on two different tracks.",
   projects: "Three projects: Logic Gates, Hour of Code and Robotics.",
-  help: "Commands: help, about, projects, medals, robotics, logic."
+  linkedin: "Ahmad's LinkedIn profile:",
+  help: "Commands: help, about, projects, medals, robotics, logic, linkedin."
 };
 
 const replyQueue = [];
@@ -51,6 +53,12 @@ function finishCurrentReply() {
     const link = document.createElement("a");
     link.href = currentReply.link;
     link.textContent = currentReply.text;
+    if (currentReply.opensNewTab) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "Ahmad Abubakirov on LinkedIn");
+      link.title = "Ahmad Abubakirov on LinkedIn";
+    }
     currentReply.output.replaceChildren(link);
   }
 
@@ -102,6 +110,7 @@ function showNextReply() {
   currentReply = {
     text: reply.text,
     link: reply.link,
+    opensNewTab: reply.opensNewTab,
     output: text,
     index: 0
   };
@@ -116,8 +125,8 @@ function showNextReply() {
   typeNextCharacter();
 }
 
-function queueReply(text, link) {
-  replyQueue.push({ text, link: link || "" });
+function queueReply(text, link, opensNewTab) {
+  replyQueue.push({ text, link: link || "", opensNewTab: Boolean(opensNewTab) });
   showNextReply();
 }
 
@@ -135,7 +144,12 @@ function handleCommand(rawCommand) {
 
   addUserCommand(command);
   if (Object.prototype.hasOwnProperty.call(replies, command)) {
-    queueReply(replies[command], command === "projects" ? "projects.html" : "");
+    const link = command === "projects"
+      ? "projects.html"
+      : command === "linkedin"
+        ? assistantLinkedinUrl
+        : "";
+    queueReply(replies[command], link, command === "linkedin");
   } else {
     queueReply("Command not recognized, type help");
   }

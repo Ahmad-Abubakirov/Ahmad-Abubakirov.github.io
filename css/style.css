@@ -63,6 +63,13 @@ main {
   flex-wrap: wrap;
 }
 
+.social-links {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 nav a {
   color: var(--ink);
   text-decoration: none;
@@ -79,7 +86,8 @@ nav a[aria-current="page"] {
   color: #fffdf8;
 }
 
-.github-link {
+.github-link,
+.linkedin-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -91,13 +99,15 @@ nav a[aria-current="page"] {
   text-decoration: none;
 }
 
-.github-link svg {
+.github-link svg,
+.linkedin-link svg {
   width: 1.25rem;
   height: 1.25rem;
   display: block;
 }
 
-.github-link:hover {
+.github-link:hover,
+.linkedin-link:hover {
   background: var(--pine);
   border-color: var(--pine);
   color: #fffdf8;
@@ -206,6 +216,16 @@ a:focus-visible {
   font-weight: 600;
 }
 
+.linkedin-note {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+}
+
+.linkedin-note a {
+  color: var(--pine);
+  font-weight: 600;
+}
+
 .projects-page {
   padding-top: clamp(2.5rem, 7vw, 4.5rem);
   padding-bottom: clamp(2.5rem, 7vw, 4.5rem);
@@ -308,12 +328,14 @@ a:focus-visible {
   margin: 0;
 }
 
-#site-footer .github-link {
+#site-footer .github-link,
+#site-footer .linkedin-link {
   color: #f3efe6;
   border-color: rgba(243, 239, 230, 0.35);
 }
 
-#site-footer .github-link:hover {
+#site-footer .github-link:hover,
+#site-footer .linkedin-link:hover {
   background: #f3efe6;
   color: var(--pine-dark);
   border-color: #f3efe6;

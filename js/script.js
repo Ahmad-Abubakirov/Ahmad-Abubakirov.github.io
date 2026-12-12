@@ -1,4 +1,5 @@
 const repoUrl = "https://github.com/Ahmad-Abubakirov/Ahmad-Abubakirov.github.io";
+const linkedinProfileUrl = "https://www.linkedin.com/in/ahmad-abubakirov-a70817381?utm_source=share_via&utm_content=profile&utm_medium=member_android";
 
 const pages = [
   { file: "index.html", label: "Home" },
@@ -31,6 +32,34 @@ function githubLink() {
   `;
 }
 
+function linkedinIcon() {
+  return `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <circle cx="7.25" cy="8" r="1.25" fill="currentColor"></circle>
+      <path d="M6 11v6M11 17v-6m0 2.5c0-1.4 1-2.5 2.5-2.5s2.5 1.1 2.5 2.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  `;
+}
+
+function linkedinLink() {
+  const href = linkedinProfileUrl.replace(/&/g, "&amp;");
+  return `
+    <a class="linkedin-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Ahmad Abubakirov on LinkedIn" title="Ahmad Abubakirov on LinkedIn">
+      ${linkedinIcon()}
+    </a>
+  `;
+}
+
+function socialLinks() {
+  return `
+    <div class="social-links">
+      ${githubLink()}
+      ${linkedinLink()}
+    </div>
+  `;
+}
+
 function renderHeader() {
   const current = currentFile();
   const currentPage = pages.find((page) => page.file === current);
@@ -46,7 +75,7 @@ function renderHeader() {
         <nav aria-label="Main">
           ${links}
         </nav>
-        ${githubLink()}
+        ${socialLinks()}
       </div>
     </div>
   `;
@@ -56,7 +85,7 @@ function renderFooter() {
   document.getElementById("site-footer").innerHTML = `
     <div class="bar footer-bar">
       <p>Ahmad Abubakirov · ADA University</p>
-      ${githubLink()}
+      ${socialLinks()}
     </div>
   `;
 }
