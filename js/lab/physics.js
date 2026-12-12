@@ -187,96 +187,122 @@ function setReadouts(flight, progress, highestPoint) {
   }
 }
 
-function finishShot(flight) {
+function releasePhysicsShotLock() {
   shotInProgress = false;
   physicsAnimationFrame = 0;
   physicsLaunchButton.disabled = false;
-  physicsAngle.disabled = false;
-  physicsPower.disabled = false;
+  physicsAngle.disabled = physicsComplete;
+  physicsPower.disabled = physicsComplete;
+}
 
-  const finalPoint = flight.pathPoints[flight.pathPoints.length - 1];
-  physicsProjectile.setAttribute("cx", String(finalPoint.x));
-  physicsProjectile.setAttribute("cy", String(finalPoint.y));
-  physicsTrail.setAttribute("d", makePath(flight.pathPoints));
-  setReadouts(flight, 1, flight.maximumHeight);
-  updateLandingMarker(flight);
+function reportPhysicsShotError(error) {
+  physicsStatus.textContent = "Shot failed. Please try again.";
+  releasePhysicsShotLock();
+  throw error;
+}
 
-  // Compare the landing distance with the target center using half its width as tolerance.
-  const missDistance = flight.range - TARGET_DISTANCE;
-  const landingText = `Landed at ${flight.range.toFixed(2)} m, target at ${TARGET_DISTANCE} m.`;
+function finishShot(flight) {
+  try {
+    const finalPoint = flight.pathPoints[flight.pathPoints.length - 1];
+    physicsProjectile.setAttribute("cx", String(finalPoint.x));
+    physicsProjectile.setAttribute("cy", String(finalPoint.y));
+    physicsTrail.setAttribute("d", makePath(flight.pathPoints));
+    setReadouts(flight, 1, flight.maximumHeight);
+    updateLandingMarker(flight);
 
-  if (Math.abs(missDistance) <= TARGET_SIZE / 2) {
-    physicsComplete = true;
-    physicsStatus.textContent = `Target hit. ${landingText}`;
-    physicsCompleteMessage.hidden = false;
-    physicsFinishMission.hidden = false;
+    // Compare the landing distance with the target center using half its width as tolerance.
+    const missDistance = flight.range - TARGET_DISTANCE;
+    const landingText = `Landed at ${flight.range.toFixed(2)} m, target at ${TARGET_DISTANCE} m.`;
+
+    if (Math.abs(missDistance) <= TARGET_SIZE / 2) {
+      const newlyCompleted = !physicsComplete;
+      physicsComplete = true;
+      physicsStatus.textContent = `Target hit. ${landingText}`;
+      physicsCompleteMessage.hidden = false;
+      physicsFinishMission.hidden = false;
+      physicsPreview.hidden = true;
+      physicsAngle.disabled = true;
+      physicsPower.disabled = true;
+
+      if (newlyCompleted) {
+        document.dispatchEvent(new CustomEvent("lab:module-complete", {
+          detail: { id: "physics" }
+        }));
+      }
+      return;
+    }
+
+    physicsPreview.hidden = false;
+    physicsStatus.textContent = `${missDistance < 0 ? "Short" : "Long"} by ${Math.abs(missDistance).toFixed(2)} m. ${landingText} Adjust the sliders and try again.`;
+  } finally {
+    releasePhysicsShotLock();
+  }
+}
+
+// Recalculate each click and keep Launch locked only while that shot is running.
+function launchProjectile() {
+  if (shotInProgress) {
+    return;
+  }
+
+  try {
+    currentFlight = calculateFlight(Number(physicsAngle.value), Number(physicsPower.value));
+    const flight = currentFlight;
+
+    attempts += 1;
+    physicsAttempts.textContent = String(attempts);
+    physicsStatus.textContent = "Projectile launched.";
     physicsPreview.hidden = true;
+    physicsTrail.setAttribute("d", "");
     physicsLaunchButton.disabled = true;
     physicsAngle.disabled = true;
     physicsPower.disabled = true;
-    document.dispatchEvent(new CustomEvent("lab:module-complete", {
-      detail: { id: "physics" }
-    }));
-    return;
-  }
+    physicsProjectile.hidden = false;
+    physicsLandingMarker.setAttribute("visibility", "hidden");
+    physicsProjectile.setAttribute("cx", String(launchX));
+    physicsProjectile.setAttribute("cy", String(groundY));
+    physicsFlightTime.textContent = "0.0 s";
+    physicsMaxHeight.textContent = "0.0 m";
+    shotInProgress = true;
 
-  physicsPreview.hidden = false;
-  physicsStatus.textContent = `${missDistance < 0 ? "Short" : "Long"} by ${Math.abs(missDistance).toFixed(2)} m. ${landingText} Adjust the sliders and try again.`;
-}
-
-function launchProjectile() {
-  if (shotInProgress || physicsComplete || !currentFlight) {
-    return;
-  }
-
-  attempts += 1;
-  physicsAttempts.textContent = String(attempts);
-  physicsStatus.textContent = "Projectile launched.";
-  physicsPreview.hidden = true;
-  physicsTrail.setAttribute("d", "");
-  physicsLaunchButton.disabled = true;
-  physicsAngle.disabled = true;
-  physicsPower.disabled = true;
-  physicsProjectile.hidden = false;
-  physicsLandingMarker.setAttribute("visibility", "hidden");
-  physicsProjectile.setAttribute("cx", String(launchX));
-  physicsProjectile.setAttribute("cy", String(groundY));
-  physicsFlightTime.textContent = "0.0 s";
-  physicsMaxHeight.textContent = "0.0 m";
-  shotInProgress = true;
-
-  if (prefersReducedMotion) {
-    physicsTrail.setAttribute("d", makePath(currentFlight.pathPoints));
-    finishShot(currentFlight);
-    return;
-  }
-
-  const flight = currentFlight;
-  // Keep the visual flight short while preserving the calculated physics time and path.
-  const animationDuration = Math.min(1800, Math.max(650, flight.flightTime * 350));
-  const startTime = performance.now();
-  let maximumHeightReached = 0;
-
-  function animateProjectile(timestamp) {
-    // Scale visible animation time to the same progress used by the calculated path points.
-    const progress = Math.min((timestamp - startTime) / animationDuration, 1);
-    const point = pointAtProgress(flight, progress);
-
-    physicsProjectile.setAttribute("cx", String(point.x));
-    physicsProjectile.setAttribute("cy", String(point.y));
-    physicsTrail.setAttribute("d", makeTrailAtProgress(flight, progress));
-    maximumHeightReached = Math.max(maximumHeightReached, point.height);
-    setReadouts(flight, progress, maximumHeightReached);
-
-    if (progress === 1) {
+    if (prefersReducedMotion) {
+      physicsTrail.setAttribute("d", makePath(flight.pathPoints));
       finishShot(flight);
       return;
     }
 
-    physicsAnimationFrame = window.requestAnimationFrame(animateProjectile);
-  }
+    // Keep the visual flight short while preserving the calculated physics time and path.
+    const animationDuration = Math.min(1800, Math.max(650, flight.flightTime * 350));
+    const startTime = performance.now();
+    let maximumHeightReached = 0;
 
-  physicsAnimationFrame = window.requestAnimationFrame(animateProjectile);
+    function animateProjectile(timestamp) {
+      try {
+        // Scale visible animation time to the same progress used by the calculated path points.
+        const progress = Math.min((timestamp - startTime) / animationDuration, 1);
+        const point = pointAtProgress(flight, progress);
+
+        physicsProjectile.setAttribute("cx", String(point.x));
+        physicsProjectile.setAttribute("cy", String(point.y));
+        physicsTrail.setAttribute("d", makeTrailAtProgress(flight, progress));
+        maximumHeightReached = Math.max(maximumHeightReached, point.height);
+        setReadouts(flight, progress, maximumHeightReached);
+
+        if (progress === 1) {
+          finishShot(flight);
+          return;
+        }
+
+        physicsAnimationFrame = window.requestAnimationFrame(animateProjectile);
+      } catch (error) {
+        reportPhysicsShotError(error);
+      }
+    }
+
+    physicsAnimationFrame = window.requestAnimationFrame(animateProjectile);
+  } catch (error) {
+    reportPhysicsShotError(error);
+  }
 }
 
 function resetPhysics() {
@@ -328,11 +354,7 @@ document.addEventListener("lab:module-closed", () => {
 
   if (shotInProgress) {
     window.cancelAnimationFrame(physicsAnimationFrame);
-    physicsAnimationFrame = 0;
-    shotInProgress = false;
-    physicsLaunchButton.disabled = false;
-    physicsAngle.disabled = false;
-    physicsPower.disabled = false;
+    releasePhysicsShotLock();
     physicsProjectile.hidden = true;
     physicsTrail.setAttribute("d", "");
     physicsPreview.hidden = false;
